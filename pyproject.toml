@@ -9,4 +9,6 @@ dependencies = [
     "requests>=2.31.0",
     "sec-edgar-api>=1.1.0",
     "pandas>=2.2.3",
+    "finnhub-python>=2.4.23",
+    "yfinance>=0.2.55",
 ]
