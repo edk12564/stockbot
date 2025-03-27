@@ -1,4 +1,5 @@
 from sec_edgar_api import EdgarClient
+import pandas as pd
 
 edgar = EdgarClient(user_agent='nduc6599@gmail.com')
 frames = edgar.get_frames(
@@ -19,3 +20,8 @@ for company in data:
 print(ciks)
 concept = edgar.get_company_concept(cik="320193", taxonomy="us-gaap", tag="AccountsPayableCurrent")
 facts = edgar.get_company_facts(cik="320193")
+
+# write local csv of all CIKs
+columns = ["CIKs"]
+df = pd.DataFrame(ciks, columns=columns)
+df.to_csv("ciks.csv", index=False)
