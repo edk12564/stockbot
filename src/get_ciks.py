@@ -22,6 +22,6 @@ concept = edgar.get_company_concept(cik="320193", taxonomy="us-gaap", tag="Accou
 facts = edgar.get_company_facts(cik="320193")
 
 # write local csv of all CIKs
-columns = ["CIKs"]
+columns = ["cik"]
 df = pd.DataFrame(ciks, columns=columns)
 df.to_csv("ciks.csv", index=False)
