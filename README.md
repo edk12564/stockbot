@@ -1,6 +1,6 @@
 # StockBot
 
-A tool for collecting and analyzing financial news about companies using Yahoo Finance API, with integrated support for the DeepSeek LLM.
+A tool for collecting and analyzing financial news about companies using Yahoo Finance API, with integrated support for the DeepSeek LLM and investment report generation.
 
 ## Features
 
@@ -14,6 +14,7 @@ A tool for collecting and analyzing financial news about companies using Yahoo F
   - Content/summaries
   - Publication dates
 - Integrates with DeepSeek-r1 1.5B model via Ollama
+- Generates Warren Buffett-style investment reports for any ticker
 
 ## Installation
 
@@ -61,6 +62,40 @@ This script will:
 3. Test the model with a sample prompt
 4. Display information about the model
 
+### Investment Report Generation
+
+Run the investment report generator:
+
+```bash
+uv run python src/investment_report.py AAPL
+```
+
+This script will:
+1. Retrieve relevant news articles for the specified ticker from ChromaDB
+2. Format the articles into a context document
+3. Send a prompt to DeepSeek with the context and ticker information
+4. Generate a detailed investment report with Warren Buffett-style analysis
+5. Save the report to `[TICKER]_investment_report.md`
+
+#### Investment Report Format
+
+Reports follow a structured format defined in `src/improved_prompt.md` with:
+- Company Overview
+- Financial Analysis
+- Competitive Position
+- Management Assessment
+- Risk Factors
+- Valuation
+- Investment Recommendation (Buy/Hold/Sell)
+
+### Customizing the Prompt
+
+You can modify the investment report generation by editing:
+- `src/improved_prompt.md` - Primary prompt template with structured format
+- `company-info.md` - Fallback prompt template
+
+The system will first try to use the improved prompt, then fall back to the original if needed.
+
 ### Example Searches
 
 After loading news for a company, you can search for:
@@ -77,6 +112,7 @@ The system consists of several main components:
 2. **VectorDatabase**: Stores and indexes articles using ChromaDB for semantic search
 3. **NewsArticle**: Data structure for representing financial news articles
 4. **DeepSeek Integration**: Connects to Ollama for accessing DeepSeek-r1 1.5B model capabilities
+5. **InvestmentReportGenerator**: Creates detailed investment analysis reports based on collected news
 
 ## Data Storage
 
