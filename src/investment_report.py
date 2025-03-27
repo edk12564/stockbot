@@ -1,6 +1,7 @@
 import os
 import sys
 import ollama
+import re
 from typing import List, Dict, Any
 import chromadb
 import argparse
@@ -20,15 +21,15 @@ class InvestmentReportGenerator:
             print("Make sure you've run stockbot.py to collect articles first")
             sys.exit(1)
         
-        # Check if Ollama is running and DeepSeek is available
+        # Check if Ollama is running
         try:
-            models = ollama.list()
-            deepseek_available = any(model.get('name', '').startswith('deepseek-r1') 
-                                     for model in models.get('models', []))
-            if not deepseek_available:
-                print("DeepSeek model not found. Please run deepseek_test.py first")
-                sys.exit(1)
-            print("DeepSeek model is available")
+            # Use a simple command to check if Ollama is responsive
+            ollama.list()
+            print("Ollama service is running")
+            
+            # Set model name - using the known name from CLI output
+            self.model_name = "deepseek-r1:1.5b"
+            print(f"Will use model: {self.model_name}")
         except Exception as e:
             print(f"Error connecting to Ollama: {e}")
             print("Make sure Ollama is running (ollama serve)")
@@ -81,7 +82,7 @@ Include the following sections in your report:
 6. **Valuation**: Is the current price attractive?
 7. **Investment Recommendation**: Clear buy/hold/sell with confidence level
 
-Format the report in markdown and use only information from the provided context and verifiable facts about {TICKER_NAME}.
+Format the report in markdown and information from the provided context and verifiable facts about {TICKER_NAME}.
 """
     
     def get_articles_for_ticker(self, ticker: str, max_articles: int = 10) -> List[Dict[str, Any]]:
@@ -144,15 +145,29 @@ Format the report in markdown and use only information from the provided context
         context = self.format_context(articles)
         prompt = self.prepare_prompt(ticker, context)
         
-        print("Sending query to DeepSeek. This may take a moment...")
+        print(f"Sending query to {self.model_name}. This may take a moment...")
         try:
             # Generate report using DeepSeek
             response = ollama.generate(
-                model="deepseek-r1:1.5b",
+                model=self.model_name,
                 prompt=prompt,
                 stream=False
             )
-            return response['response']
+            
+            # Get the full response with thinking included
+            full_response = response['response']
+            
+            # Print the full response to the logs (with thinking)
+            print("\nFull model response with thinking process:")
+            print("=" * 50)
+            print(full_response)
+            print("=" * 50)
+            
+            # Remove the thinking process for the final report
+            # This regex pattern matches <think>...</think> blocks including newlines
+            cleaned_response = re.sub(r'<think>.*?</think>\s*', '', full_response, flags=re.DOTALL)
+            
+            return cleaned_response
         except Exception as e:
             print(f"Error generating report: {e}")
             return f"## Error\nFailed to generate report: {e}"
@@ -176,7 +191,7 @@ def main():
         f.write(report)
     
     print(f"\nReport generated and saved to {filename}")
-    print(f"\nPreview:\n{report[:500]}...\n")
+    print(f"\nPreview (cleaned version without thinking):\n{report[:500]}...\n")
 
 if __name__ == "__main__":
     main() 
