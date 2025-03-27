@@ -11,4 +11,5 @@ for cik in cik_list:
 
 pprint.pprint(edgar.get_company_facts(cik="320193"))
 
+
 # facts -> us-gaap -> Net Cash Provided,
