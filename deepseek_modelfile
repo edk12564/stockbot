@@ -1,0 +1,5 @@
+
+FROM qwen:1.5b
+SYSTEM "You are DeepSeek r1 distilled qwen 1.5B, a helpful AI assistant."
+PARAMETER temperature 0.7
+PARAMETER num_ctx 8192
