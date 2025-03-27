@@ -15,17 +15,17 @@ A tool for collecting and analyzing financial news about companies using Yahoo F
 
 ## Features
 
-- Collects financial news articles from Yahoo Finance API via yfinance library
-- Stores the information in a persistent vector database (ChromaDB)
-- Enables semantic search for company-specific financial information
+- Collects financial news articles from Yahoo Finance API via [yfinance library](https://pypi.org/project/yfinance/)
+- Stores the information in a persistent vector database ([ChromaDB](https://www.trychroma.com/))
+- Enables [semantic search](https://wikipedia.org/wiki/Semantic_search) for company-specific financial information
 - Extracts structured data from news articles including:
   - Article titles
   - URLs
   - Publishers
   - Content/summaries
   - Publication dates
-- Integrates with DeepSeek-r1 1.5B model via Ollama
-- Generates Warren Buffett-style investment reports for any ticker
+- Integrates with [DeepSeek-r1 1.5B](https://ollama.com/library/deepseek-r1) model via Ollama
+- Generates [Warren Buffett](https://.wikipedia.org/wiki/Warren_Buffett)-style investment reports for any ticker
 
 ## Installation
 
