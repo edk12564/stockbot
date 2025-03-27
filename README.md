@@ -2,6 +2,17 @@
 
 A tool for collecting and analyzing financial news about companies using Yahoo Finance API, with integrated support for the DeepSeek LLM and investment report generation.
 
+## Table of Contents
+- [Features](#Features)
+- [Installation](#Installation)
+- [Deepseek Model Integration](#deepseek-model-integration)
+- [Investment Report Generation](#investment-report-generation)
+- [Investment Report Format](#investment-report-format)
+- [ChromaDB CLI Tool](#chromadb-cli-tool)
+- [Available Commands](#available-commands)
+- [Example Searches](#example-searches)
+- [Technical Implementation](#technical-implementation)
+
 ## Features
 
 - Collects financial news articles from Yahoo Finance API via yfinance library
@@ -30,7 +41,7 @@ A tool for collecting and analyzing financial news about companies using Yahoo F
 uv sync
 ```
 
-4. Install Ollama (if not already installed):
+6. Install Ollama (if not already installed):
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
