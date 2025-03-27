@@ -20,7 +20,11 @@ A tool for collecting and analyzing financial news about companies using Yahoo F
 
 1. Clone this repository
 2. Ensure you have Python 3.10+ installed
-3. Install dependencies using uv:
+3. Create virtual environment
+   `python3 -m venv .venv`
+4. Activate virtual environment
+   `source .venv/bin/activate`
+5. Install dependencies using uv:
 
 ```bash
 uv sync
