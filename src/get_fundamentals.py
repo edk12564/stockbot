@@ -9,6 +9,12 @@ import sys
 # function to get 10ks
 def get_yearly_data_over_past_10years_from_sec_edgar(dataframe, cik, column_mappings):
     for json_name, column_name in column_mappings.items():
+        debug=True
+        if debug:
+            print("="*60)
+            print(f"Getting last 10 years of {column_name.upper()} for CIK:{cik}")
+            print("="*60)
+        #fi
         try:
             reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy="us-gaap", tag=json_name)
             reports = reports_unparsed["units"]["USD"]
