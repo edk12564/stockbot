@@ -7,6 +7,7 @@ from chromadb.config import Settings
 from chromadb.errors import IDAlreadyExistsError
 from dotenv import load_dotenv
 from datetime import datetime
+
 ""
 # Load environment variables
 load_dotenv()
@@ -239,7 +240,7 @@ class VectorDatabase:
 def main():
     print("Yahoo Finance News Collector and Vector Database")
     company_symbol = input("Enter company ticker symbol (e.g., AAPL, MSFT): ").strip().upper()
-    
+
     print(f"\nFetching news for {company_symbol} from Yahoo Finance...")
     collector = YahooFinanceNewsCollector()
     articles = collector.get_company_news(company_symbol)
