@@ -1,13 +1,13 @@
 import os
 import hashlib
 import yfinance as yf
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Set
 import chromadb
 from chromadb.config import Settings
 from chromadb.errors import IDAlreadyExistsError
 from dotenv import load_dotenv
 from datetime import datetime
-""
+
 # Load environment variables
 load_dotenv()
 
@@ -43,9 +43,9 @@ class YahooFinanceNewsCollector:
     def __init__(self):
         self.articles = []
     
-    def get_company_news(self, ticker_symbol: str) -> List[NewsArticle]:
+    def get_company_news(self, ticker_symbol: str) -> Set[NewsArticle]:
         """Get company news from Yahoo Finance API via yfinance"""
-        self.articles = []
+        self.articles = set()
         
         try:
             # Get stock data
@@ -142,57 +142,27 @@ class VectorDatabase:
             print(f"Creating new collection 'financial_news'")
             self.collection = self.client.create_collection("financial_news")
     
-    def add_articles(self, articles: List[NewsArticle]):
+    def add_articles(self, articles: Set[NewsArticle]):
         """Add articles to the vector database"""
         if not articles:
             print("No articles to add to database")
             return
-            
-        # Check for duplicate IDs
-        ids = [article.id for article in articles]
-        if len(ids) != len(set(ids)):
-            print("Warning: Duplicate IDs detected")
-            unique_ids = set()
-            unique_articles = []
-            for i, article in enumerate(articles):
-                if article.id not in unique_ids:
-                    unique_ids.add(article.id)
-                    unique_articles.append(article)
-                else:
-                    # Create new article with modified ID
-                    new_id = hashlib.md5(f"{article.id}:{i}:{datetime.now().timestamp()}".encode()).hexdigest()
-                    print(f"  Fixing duplicate ID: {article.id} -> {new_id}")
-                    new_article = NewsArticle(
-                        title=article.title,
-                        url=article.url,
-                        publisher=article.source,
-                        content=article.content,
-                        publish_time=article.date,
-                        unique_id=new_id
-                    )
-                    unique_articles.append(new_article)
-            articles = unique_articles
-            ids = [article.id for article in articles]
         
         # Check which IDs already exist in the database
-        existing_ids = set()
+        existing_articles = {}
         try:
-            for article_id in ids:
+            for article in articles:
                 try:
-                    result = self.collection.get(ids=[article_id])
+                    result = self.collection.get(ids=[article.id])
                     if result['ids']:
-                        existing_ids.add(article_id)
+                        existing_articles.add(article)
                 except:
                     pass
         except Exception as e:
             print(f"Error checking existing IDs: {e}")
             
         # Filter out articles with existing IDs
-        if existing_ids:
-            print(f"Skipping {len(existing_ids)} articles that already exist in the database")
-            new_articles = [a for a in articles if a.id not in existing_ids]
-            articles = new_articles
-            ids = [article.id for article in articles]
+        articles = articles - existing_articles
             
         if not articles:
             print("No new articles to add")
@@ -207,7 +177,7 @@ class VectorDatabase:
         
         try:
             self.collection.add(
-                ids=ids,
+                ids=[a.id for a in articles],
                 documents=documents,
                 metadatas=metadatas
             )
