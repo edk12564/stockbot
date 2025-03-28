@@ -6,8 +6,8 @@ frames = edgar.get_frames(
     taxonomy="us-gaap",
     tag="Assets",
     unit="USD",
-    year="2023",
-    quarter=4,
+    year="2024",
+    quarter=1,
     instantaneous=True)  # This gives 6000 companies
 
 submission = edgar.get_submissions(cik="320193")
