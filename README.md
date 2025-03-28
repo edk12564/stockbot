@@ -88,47 +88,6 @@ Reports follow a structured format defined in `src/improved_prompt.md` with:
 - Valuation
 - Investment Recommendation (Buy/Hold/Sell)
 
-### ChromaDB CLI Tool
-
-A command-line interface is available for interacting with the ChromaDB directly:
-
-```bash
-python src/chroma_cli.py [command] [options]
-```
-
-#### Available Commands:
-
-- **list**: List all collections in the database
-  ```bash
-  python src/chroma_cli.py list
-  ```
-
-- **stats**: Get statistics for a collection
-  ```bash
-  python src/chroma_cli.py stats [collection_name]
-  ```
-  Example: `python src/chroma_cli.py stats financial_news`
-
-- **query**: Search for documents in a collection
-  ```bash
-  python src/chroma_cli.py query [collection_name] [query_text] [options]
-  ```
-  Options:
-  - `-n, --num-results`: Number of results to return (default: 5)
-  - `-f, --format`: Output format, either 'text' or 'json' (default: text)
-  
-  Examples:
-  ```bash
-  # Basic query with default settings
-  python src/chroma_cli.py query financial_news "Apple earnings"
-  
-  # Get 10 results about Microsoft
-  python src/chroma_cli.py query financial_news "Microsoft" -n 10
-  
-  # Get results in JSON format
-  python src/chroma_cli.py query financial_news "Tesla" -f json
-  ```
-
 ### Customizing the Prompt
 
 You can modify the investment report generation by editing:
