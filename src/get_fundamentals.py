@@ -8,22 +8,20 @@ import sys
 
 
 # function to get 10ks
-def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings, taxonomy,units):
+def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings, taxonomy,units, debug):
     for json_name, column_name in column_mappings[taxonomy].items():
-        debug = True
         if debug:
             print("=" * 60)
             print(f"Getting last 10 years of {column_name.upper()} for CIK:{cik}")
-            print("=" * 60)
-        # fi
         try:
             reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy=taxonomy, tag=json_name)
 
-            print(list(reports_unparsed["units"].keys())[0])
+            # check if units are right
             parsed_unit = list(reports_unparsed["units"].keys())[0]
             print(f"Unit is {parsed_unit}")
             if parsed_unit == 'shares':
                 print("Share is unit")
+
             reports = reports_unparsed["units"][units]
             last_ten_year_values = []
             for report in reports:
@@ -39,6 +37,11 @@ def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(datafram
             traceback.print_exc(file=sys.stdout)
             pass
         time.sleep(.1)
+
+    #TODO: Get this done to update the rest of the cells with calculations for the rest of the columns
+# def calculate_derivative_cells(dataframe, cik):
+#     for index in dataframe.index:
+#         dataframe.at[row[0]]
 
 
 # get cik_df
@@ -63,10 +66,12 @@ with open('sec_edgar_columnNames.json', 'r') as file:
 
 # get the CIKs and add info from each company to result dataframe
 cik_list = cik_df["cik"].tolist()
-for cik in cik_list:
-    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "USD")
-    # get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "shares")
+for cik in cik_list[:10]:
+    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "USD", True)
+    calculate_derivative_cells(result_df, cik)
     time.sleep(.1)
+
+
 
 # test
 # pprint.pprint(edgar.get_company_facts(cik="320193"))
