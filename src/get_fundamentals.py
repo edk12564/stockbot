@@ -7,7 +7,7 @@ import traceback
 import sys
 
 # function to get 10ks
-def get_yearly_data_over_past_10years_from_sec_edgar(dataframe, cik, column_mappings):
+def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings):
     for json_name, column_name in column_mappings.items():
         debug=True
         if debug:
@@ -39,7 +39,7 @@ edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('ciks.csv')
 
 # make the result dataframe to build out
-result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_flow","net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow", "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest", "price_to_sales", "yearly_share_compensation_over_total_shares", "assets", "yearly_share_compensation", "net_cash_for_investments", "debt_service"]
+result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_flow","net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow", "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest", "price_to_sales", "yearly_share_compensation_over_total_shares", "assets", "yearly_share_compensation", "net_cash_for_investments", "debt_service", "net_cash_for_financing", "liabilities", "sales", "shares_outstanding"]
 result_df = pd.DataFrame(columns = result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
@@ -51,7 +51,7 @@ with open('sec_edgar_columnNames.json', 'r') as file:
 # get the CIKs and add info from each company to result dataframe
 cik_list = cik_df["cik"].tolist()
 for cik in cik_list:
-    get_yearly_data_over_past_10years_from_sec_edgar(result_df, cik, column_mappings)
+    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings)
     time.sleep(.1)
 
 # test

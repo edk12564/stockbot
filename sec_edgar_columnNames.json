@@ -1,10 +1,11 @@
-{
-  "AssetsCurrent": "current_assets",
-  "NetCashProvidedByUsedInInvestingActivities": "net_cash_for_investments",
-  "ShareBasedCompensation": "yearly_share_compensation",
-  "Assets": "assets",
-  "InterestExpense": "debt_service",
-  "NetCashProvidedByUsedInOperatingActivities": "operation_cashflow",
+{ "AssetsCurrent":"current_assets",
+  "NetCashProvidedByUsedInInvestingActivities":"net_cash_for_investments",
+  "ShareBasedCompensation":"yearly_share_compensation",
+  "Assets":"assets",
+  "InterestExpense":"debt_service",
+  "CommonStockSharesOutstanding": "shares_outstanding",
+  "CostOfGoodsAndServicesSold": "sales",
+  "NetCashProvidedByUsedInOperatingActivities": "operating_cash_flow",
   "NetCashProvidedByUsedInFinancingActivities": "net_cash_for_financing",
   "Liabilities": "liabilities"
 }
