@@ -25,8 +25,9 @@ def get_yearly_data_over_past_10years_from_sec_edgar(dataframe, cik, column_mapp
             print(e)
             traceback.print_exc(file=sys.stdout)
             pass
-        time.sleep(1)
+        time.sleep(.1)
 
+# get cik_df
 pd.set_option("display.max_columns", None)
 edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('ciks.csv')
@@ -44,36 +45,9 @@ with open('sec_edgar_columnNames.json', 'r') as file:
 # get the CIKs and add info from each company to result dataframe
 cik_list = cik_df["cik"].tolist()
 for cik in cik_list:
-    # get current assets
     get_yearly_data_over_past_10years_from_sec_edgar(result_df, cik, column_mappings)
-    time.sleep(1)
+    time.sleep(.1)
 
-    # get capex
-    # try:
-    #     current_assets_reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy="us-gaap",
-    #                           tag="Net Cash Provided By (Used In) Investing Activities")
-    #     current_assets_reports = current_assets_reports_unparsed["units"]["USD"]
-    #     last_ten_year_current_assets_values = []
-    #     for report in current_assets_reports:
-    #         if report["form"] == "10-K":
-    #             last_ten_year_current_assets_values.append(report["val"])
-    #     if len(last_ten_year_current_assets_values) > 10:
-    #         last_ten_year_current_assets_values = last_ten_year_current_assets_values[-10:]
-    #     empty_cell_index_current_assets = result_df.index[result_df['cik'] == cik].tolist()
-    #     if empty_cell_index_current_assets:
-    #         result_df.at[empty_cell_index_current_assets[0], 'current_assets'] = last_ten_year_current_assets_values
-    #     print(last_ten_year_current_assets_values)
-    # except:
-    #     pass
-    # # get debt service
-    # edgar.get_company_concept(cik=cik, taxonomy="us-gaap", tag="InteresPaid")
-    # time.sleep(1)
-    # # get share compensation
-    # edgar.get_company_concept(cik=cik, taxonomy="us-gaap", tag="ShareBasedCompensation")
-    # time.sleep(1)
-    # # get assets
-    # edgar.get_company_concept(cik=cik, taxonomy="us-gaap", tag="Assets")
-    time.sleep(1)
 # test
 # pprint.pprint(edgar.get_company_facts(cik="320193"))
 

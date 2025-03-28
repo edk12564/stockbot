@@ -2,6 +2,6 @@
   "NetCashProvidedByUsedInInvestingActivities":"net_cash_for_investments",
   "ShareBasedCompensation":"yearly_share_compensation",
   "Assets":"assets",
-  "InterestPaid":"debt_service"}
+  "InterestExpense":"debt_service"}
 
 

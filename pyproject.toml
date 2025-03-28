@@ -14,4 +14,5 @@ dependencies = [
     "beautifulsoup4>=4.12.2",
     "chromadb>=0.4.22",
     "ollama>=0.1.5",
+    "sec_cik_mapper==2.1.0"
 ]
