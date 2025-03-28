@@ -7,8 +7,8 @@ import traceback
 import sys
 
 # function to get 10ks
-def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings):
-    for json_name, column_name in column_mappings.items():
+def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings, taxonomy, units):
+    for json_name, column_name in column_mappings[taxonomy].items():
         debug=True
         if debug:
             print("="*60)
@@ -16,8 +16,8 @@ def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(datafram
             print("="*60)
         #fi
         try:
-            reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy="us-gaap", tag=json_name)
-            reports = reports_unparsed["units"]["USD"]
+            reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy=taxonomy, tag=json_name)
+            reports = reports_unparsed["units"][units]
             last_ten_year_values = []
             for report in reports:
                 if report["form"] == "10-K":
@@ -32,6 +32,7 @@ def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(datafram
             traceback.print_exc(file=sys.stdout)
             pass
         time.sleep(.1)
+
 
 # get cik_df
 pd.set_option("display.max_columns", None)
@@ -51,7 +52,8 @@ with open('sec_edgar_columnNames.json', 'r') as file:
 # get the CIKs and add info from each company to result dataframe
 cik_list = cik_df["cik"].tolist()
 for cik in cik_list:
-    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings)
+    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "USD")
+    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "shares")
     time.sleep(.1)
 
 # test
