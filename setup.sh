@@ -1,7 +1,18 @@
 #!/bin/bash
 
-echo 'installing required packages'
+main() {
+    echo 'installing required packages'
 
-echo 'installing uv'
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    echo 'installed uv package manager'
 
-curl -LsSf https://astral.sh/uv/install.sh | sh
+    # installing dependencies
+    uv sync
+    echo 'installed dependencies'
+
+    # install ollama
+    curl -fsSL https://ollama.com/install.sh | sh
+    echo 'installed ollama deepseek model'
+}
+
+main
