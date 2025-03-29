@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "stockbot-scripts"
 version = "0.1.0"
@@ -16,3 +20,6 @@ dependencies = [
     "ollama>=0.1.5",
     "sec_cik_mapper==2.1.0"
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
