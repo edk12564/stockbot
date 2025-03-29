@@ -6,9 +6,13 @@ import json
 import traceback
 import sys
 
+# Issues:
+# there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues.
+# there are also CIKs that represent etp's that don't have financial information.
+# we can account for key errors by keep the default NaN values
 
 # function to get 10ks
-def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(dataframe, cik, column_mappings, taxonomy,units, debug):
+def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy,units, debug):
     for json_name, column_name in column_mappings[taxonomy].items():
         if debug:
             print("=" * 60)
@@ -34,7 +38,7 @@ def get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(datafram
             print(last_ten_year_values)
         except Exception as e:
             print(e)
-            traceback.print_exc(file=sys.stdout)
+            # traceback.print_exc(file=sys.stdout)
             pass
         time.sleep(.1)
 
@@ -67,8 +71,8 @@ with open('sec_edgar_columnNames.json', 'r') as file:
 # get the CIKs and add info from each company to result dataframe
 cik_list = cik_df["cik"].tolist()
 for cik in cik_list[:10]:
-    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "USD", True)
-    calculate_derivative_cells(result_df, cik)
+    get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "USD", True)
+    # calculate_derivative_cells(result_df, cik)
     time.sleep(.1)
 
 
