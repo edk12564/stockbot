@@ -10,3 +10,5 @@ __pycache__/
 chroma_db/
 ollama/
 .venv
+sec_data
+rust_impl
