@@ -6,10 +6,21 @@ import json
 import traceback
 import sys
 
-# Issues:
-# there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues.
-# there are also CIKs that represent etp's that don't have financial information.
-# we can account for key errors by keep the default NaN values
+""" TODO: 
+1) Plan the filter chain for screening critical and noncritical, keeping noncritical NaNs but not critical NaNs
+2) Write function to calculate ratios based on raw data in dataframe
+3) Setup MongoDB locally to hold our pandas dataframe
+4) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours approx)
+"""
+
+""" Issues:
+there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues. there are also CIKs that represent etp's that don't have financial information. we can account for key errors by keeping the default NaN values, and use a critical and noncritical filter chain. remove NaN in the critical filter but keep it in for the noncritical filter. 
+"""
+
+"""
+Critical Filter: operating_cash_flow, assets, operating_cash_flow_over_total_assets, 
+Noncritical Filter:
+"""
 
 # function to get 10ks
 def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units):
@@ -17,7 +28,6 @@ def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units)
         print(f"\t Last 10 years of {column_name.upper()}:")
         try:
             reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy=taxonomy, tag=json_name)
-            parsed_unit = list(reports_unparsed["units"].keys())[0]
             reports = reports_unparsed["units"][units]
             last_ten_year_values = []
             for report in reports:
@@ -51,7 +61,7 @@ result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_f
                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest",
                   "price_to_sales", "yearly_share_compensation_over_total_shares", "assets",
                   "yearly_share_compensation", "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding"]
+                  "liabilities", "sales", "shares_outstanding", "payments_for_repurchasing_shares"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
