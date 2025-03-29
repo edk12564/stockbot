@@ -12,7 +12,7 @@ import sys
 # we can account for key errors by keep the default NaN values
 
 # function to get 10ks
-def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy,units, debug):
+def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units):
     for json_name, column_name in column_mappings[taxonomy].items():
         print(f"\t Last 10 years of {column_name.upper()}:")
         try:
@@ -65,7 +65,7 @@ cik_list = list(zip(cik_df["cik"], cik_df["ticker"]))
 for cik, ticker  in cik_list:
     print("=" * 60)
     print(f"Getting data for CIK:{cik} TICKER: {ticker}")
-    get_yearly_data_over_past_10years_from_sec_edgar_for_usgaap_and_usd(result_df, cik, column_mappings, "us-gaap", "USD")
+    get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "USD")
     print("=" * 60)
     time.sleep(.1)
 
