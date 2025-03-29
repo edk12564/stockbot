@@ -12,3 +12,4 @@ ollama/
 .venv
 sec_data
 rust_impl
+.idea/
