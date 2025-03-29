@@ -41,7 +41,7 @@ class NewsArticle:
 
 class YahooFinanceNewsCollector:
     def __init__(self):
-        self.articles = []
+        self.articles = set()
     
     def get_company_news(self, ticker_symbol: str) -> Set[NewsArticle]:
         """Get company news from Yahoo Finance API via yfinance"""
@@ -56,7 +56,7 @@ class YahooFinanceNewsCollector:
             
             if not news_data:
                 print(f"No news data available for {ticker_symbol}")
-                return []
+                return set()
                 
             # Print number of articles found for debugging
             print(f"Found {len(news_data)} news articles from Yahoo Finance API")
@@ -108,7 +108,7 @@ class YahooFinanceNewsCollector:
                 timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
                 unique_id = hashlib.md5(f"{ticker_symbol}:{timestamp}:{i}:{title}".encode()).hexdigest()
                 
-                self.articles.append(NewsArticle(
+                self.articles.add(NewsArticle(
                     title=title,
                     url=url,
                     publisher=publisher,
@@ -126,7 +126,7 @@ class YahooFinanceNewsCollector:
             print(f"Error getting news for {ticker_symbol}: {e}")
             import traceback
             traceback.print_exc()
-            return []
+            return set()
 
 
 class VectorDatabase:
@@ -149,7 +149,7 @@ class VectorDatabase:
             return
         
         # Check which IDs already exist in the database
-        existing_articles = {}
+        existing_articles = set()  # Initialize as empty set
         try:
             for article in articles:
                 try:
@@ -162,26 +162,26 @@ class VectorDatabase:
             print(f"Error checking existing IDs: {e}")
             
         # Filter out articles with existing IDs
-        articles = articles - existing_articles
+        new_articles = articles - existing_articles
             
-        if not articles:
+        if not new_articles:
             print("No new articles to add")
             return
             
-        documents = [article.content for article in articles]
+        documents = [article.content for article in new_articles]
         metadatas = [{"title": article.title, 
                       "url": article.url, 
                       "source": article.source, 
                       "date": article.date} 
-                     for article in articles]
+                     for article in new_articles]
         
         try:
             self.collection.add(
-                ids=[a.id for a in articles],
+                ids=[a.id for a in new_articles],
                 documents=documents,
                 metadatas=metadatas
             )
-            print(f"Added {len(articles)} articles to the database")
+            print(f"Added {len(new_articles)} articles to the database")
         except Exception as e:
             print(f"Error adding articles to database: {e}")
     
