@@ -9,7 +9,7 @@ import os
 ciks_df = pd.read_csv('ciks.csv')
 # Only take the first 10 companies for testing
 ciks_df = ciks_df.head(10)
-with open('sec_edgar_columnNames.json', 'r') as f:
+with open('sec_edgar_key_to_column_names.json', 'r') as f:
     column_mappings = json.load(f)
 
 # Create output directory if it doesn't exist

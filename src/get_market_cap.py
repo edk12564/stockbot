@@ -28,13 +28,28 @@
 #     print("Error:", response.status_code, response.text)
 
 import finnhub
+import pandas as pd
+import time
+
 finnhub_client = finnhub.Client(api_key="cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg")
 
-symbol = "AAPL"
+cik_ticker_df = pd.read_csv('ciks.csv')
+cik_ticker_list = list(zip(cik_ticker_df["cik"], cik_ticker_df["ticker"]))
 
-data = finnhub_client.company_basic_financials(symbol="symbol", metric="all")
-if "metric" in data and "marketCapitalization" in data["metric"]:
-    market_cap = data["metric"]["marketCapitalization"]
-    print(f"Market Cap for AAPL: ${market_cap}")
-else:
-    print("Market Cap data not found")
+market_caps = []
+
+for cik, ticker in cik_ticker_list:
+    data = finnhub_client.company_basic_financials(symbol=ticker, metric="all")
+    if "metric" in data and "marketCapitalization" in data["metric"]:
+        market_cap = data["metric"]["marketCapitalization"]
+        market_caps.append(market_cap)
+        print(f"Market Cap for {ticker}: ${market_cap}")
+    else:
+        print("Market Cap data not found")
+    time.sleep(1)
+
+df = pd.DataFrame()
+df["cik"] = cik_ticker_df["cik"]
+df["ticker"] = cik_ticker_df["ticker"]
+df["market_cap"] = market_caps
+df.to_csv("market_cap_data.csv", index=False)
