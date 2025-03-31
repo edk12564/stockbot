@@ -66,7 +66,7 @@ result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_f
                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest",
                   "market_cap_to_sales", "yearly_share_compensation_over_total_shares", "assets",
                   "yearly_share_compensation", "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding", "payments_for_repurchasing_shares", "payments_for_repurchasing_shares_over_market_cap", "market_cap"]
+                  "liabilities", "sales", "shares_outstanding", "payments_for_repurchasing_shares", "payments_for_repurchasing_shares_over_market_cap", "market_cap", "market_cap_over_operating_cash_flow"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)

@@ -10,9 +10,9 @@ fundamentals = pd.read_csv("fundamentals.csv")
 
 def high_priority_screen(dataframe, column, limit, operator):
     if operator == '>':
-        result = fundamentals[fundamentals[column] > limit]
+        result = fundamentals[fundamentals[column][-1] > limit]
     elif operator == '<':
-        result = fundamentals[fundamentals[column] < limit]
+        result = fundamentals[fundamentals[column][-1] < limit]
     elif operator == '==':
         return "== is not a valid operator. Use > or <."
     elif operator == '!=':
@@ -29,9 +29,9 @@ def high_priority_screen(dataframe, column, limit, operator):
 
 def low_priority_screen(dataframe, column, limit, operator):
     if operator == '>':
-        result = dataframe[dataframe[column] > limit]
+        result = dataframe[dataframe[column][-1] > limit]
     elif operator == '<':
-        result = dataframe[dataframe[column] < limit]
+        result = dataframe[dataframe[column][-1] < limit]
     elif operator == '==':
         return "== is not a valid operator. Use > or <."
     elif operator == '!=':
@@ -44,12 +44,13 @@ def low_priority_screen(dataframe, column, limit, operator):
     return result
 
 result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", .2, ">")
-result_2 = low_priority_screen(fundamentals, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
-result_3 = low_priority_screen(fundamentals, "debt_service_over_operating_cash_flow", .2, "<")
-result_4 = low_priority_screen(fundamentals, "market_cap_to_sales", 10, "<")
-result_5 = low_priority_screen(fundamentals, "yearly_share_compensation_over_total_shares", .05, "<")
+result_2 = high_priority_screen(fundamentals, "market_cap_over_operating_cash_flow", 20, "<")
+result_3 = low_priority_screen(fundamentals, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
+result_4 = low_priority_screen(fundamentals, "debt_service_over_operating_cash_flow", .2, "<")
+result_5 = low_priority_screen(fundamentals, "market_cap_to_sales", 10, "<")
+result_6 = low_priority_screen(fundamentals, "yearly_share_compensation_over_total_shares", .05, "<")
 
-result_5.to_csv('screen_results.csv', index=False)
+result_6.to_csv('screen_results.csv', index=False)
 
 # result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_flow",
 #                   "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
