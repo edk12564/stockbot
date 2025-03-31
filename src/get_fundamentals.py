@@ -10,8 +10,9 @@ import sys
 1) Plan the filter chain for screening critical and noncritical, keeping noncritical NaNs but not critical NaNs
 2) Write function to calculate ratios based on raw data in dataframe
 3) Write market cap data to csv with CIKs or Tickers
+4) Write screener using fundamentals data
 4) Setup MongoDB locally to hold our pandas dataframe
-5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours approx)
+5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
 """
 
 """ Issues:
@@ -19,7 +20,7 @@ there are a few companies like Amazon (CIK 1018724) where there is no value in t
 """
 
 """
-Critical Filters: operating_cash_flow_over_total_assets
+Critical Filters: operating_cash_flow_over_total_assets, market_cap_over_operating_cash_flow
 Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales, yearly_share_compensation_over_total_shares
 """
 

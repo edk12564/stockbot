@@ -6,8 +6,6 @@ import pandas as pd
 3) Test and produce to another csv.
 """
 
-fundamentals = pd.read_csv("fundamentals.csv")
-
 def high_priority_screen(dataframe, column, limit, operator):
     if operator == '>':
         result = fundamentals[fundamentals[column][-1] > limit]
@@ -43,23 +41,13 @@ def low_priority_screen(dataframe, column, limit, operator):
 
     return result
 
+fundamentals = pd.read_csv("fundamentals.csv")
+
 result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", .2, ">")
-result_2 = high_priority_screen(fundamentals, "market_cap_over_operating_cash_flow", 20, "<")
-result_3 = low_priority_screen(fundamentals, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
-result_4 = low_priority_screen(fundamentals, "debt_service_over_operating_cash_flow", .2, "<")
-result_5 = low_priority_screen(fundamentals, "market_cap_to_sales", 10, "<")
-result_6 = low_priority_screen(fundamentals, "yearly_share_compensation_over_total_shares", .05, "<")
+result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow", 20, "<")
+result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
+result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", .2, "<")
+result_5 = low_priority_screen(result_4, "market_cap_to_sales", 10, "<")
+result_6 = low_priority_screen(result_5, "yearly_share_compensation_over_total_shares", .05, "<")
 
 result_6.to_csv('screen_results.csv', index=False)
-
-# result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_flow",
-#                   "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
-#                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest",
-#                   "market_cap_to_sales", "yearly_share_compensation_over_total_shares", "assets",
-#                   "yearly_share_compensation", "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-#                   "liabilities", "sales", "shares_outstanding", "payments_for_repurchasing_shares", "payments_for_repurchasing_shares_over_market_cap", "market_cap"]
-
-# """
-# Critical Filters: operating_cash_flow_over_total_assets
-# Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales, yearly_share_compensation_over_total_shares
-# """
