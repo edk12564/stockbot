@@ -40,8 +40,9 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
     try:
         if btch > len(cik_tickerr_df) // 10:
             return
+        if btch % 50 == 0 and btch != 0:
+            time.sleep(10)
 
-        market_cap_df = pd.read_csv('market_cap_data.csv')
         start = btch * 10
         end = min(start + 10, len(cik_tickerr_df))
         current_cik = -1
@@ -51,36 +52,40 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
         cik_ticker_list = list(zip(cik_tickerr_df["cik"].iloc[start:end], cik_tickerr_df["ticker"].iloc[start:end]))
         for cik, ticker in cik_ticker_list:
             current_cik = cik
-            data = finnhub_client.company_basic_financials(symbol=ticker, metric="all")
-            if "metric" in data and "marketCapitalization" in data["metric"]:
-                market_cap = data["metric"]["marketCapitalization"] * 1000000
-                market_caps.append(market_cap)
-                print(f"Market Cap for {ticker}: ${market_cap}")
-            else:
-                print("Market Cap data not found")
-                market_caps.append(float("nan"))
-            time.sleep(1)
+            try:
+                data = finnhub_client.company_basic_financials(symbol=ticker, metric="all")
+                if "metric" in data and "marketCapitalization" in data["metric"]:
+                    market_cap = data["metric"]["marketCapitalization"] * 1000000
+                    market_caps.append(market_cap)
+                    print(f"Market Cap for {ticker}: ${market_cap}")
+                else:
+                    print("Market Cap data not found")
+                    market_caps.append(float("nan"))
+                time.sleep(1)
+            except Exception as e:
+                if "403" in str(e):
+                    print("Received 403 Forbidden error - continuing anyway")
+                    market_caps.append(float("nan"))
 
         # append batch_df to current market_cap_df
         batch_df = pd.DataFrame()
         batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end]
         batch_df["ticker"] = cik_tickerr_df["ticker"].iloc[start: end]
         batch_df["market_cap"] = market_caps
-        market_cap_df = pd.concat([market_cap_df, batch_df])
-        market_cap_df.to_csv("market_cap_data.csv", index=False)
+        # market_cap_df = pd.concat([market_cap_df, batch_df])
+        # market_cap_df.to_csv("market_cap_data.csv", index=False)
+        batch_df.to_csv("market_cap_data.csv", mode = 'a', index=False)
+
+        # garbage collection after each function call
+        del batch_df
+        market_caps.clear()
 
     except Exception as e:
-        if "403" in str(e):
-            print("Received 403 Forbidden error - continuing anyway")
-            market_caps.append(float("nan"))
-            pass
-        elif error_counter < 5:
+        if error_counter < 5:
             print(e)
             time.sleep(1)
-            get_market_cap(btch, cik_tickerr_df)
-            error_counter += 1
+            get_market_cap(btch, cik_tickerr_df, error_counter + 1)
         else:
-            error_counter = 0
             with open('error.txt', 'a') as file:
                 file.write(f"{e}, {current_cik}\n")
 
