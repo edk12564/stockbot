@@ -72,6 +72,7 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
     except Exception as e:
         if "403" in str(e):
             print("Received 403 Forbidden error - continuing anyway")
+            market_caps.append(float("nan"))
             pass
         elif error_counter < 5:
             print(e)
@@ -91,25 +92,8 @@ df_header.to_csv('market_cap_data.csv', index=False)
 finnhub_client = finnhub.Client(api_key="cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg")
 
 cik_ticker_df = pd.read_csv('ciks.csv')
-batch = 706
+batch = 0
 
 while batch <= len(cik_ticker_df) // 10:
     get_market_cap(batch, cik_ticker_df,0)
     batch += 1
-
-
-"""
-Removed the below from ciks.cvs to see if there is something in here that is causing issues. I'm not sure what it is. The ethereum trust seems likely but there are many crypto funds in the elsewhere that worked.
-
-0001009759,CGEH,"Capstone Green Energy Holdings, Inc."
-0001837493,IINNW,Inspira Technologies OXY B.H.N. Ltd
-0001725210,ETHE,Grayscale Ethereum Trust ETF
-0001748945,HZEN,Grayscale Horizen Trust (ZEN)
-0002034334,AACB,Artius II Acquisition Inc.
-0000933738,ENGCQ,ENGLOBAL CORP
-0001756404,PDSRX,Principal Real Asset Fund
-0001871181,FOFA,"FAMILY OFFICE OF AMERICA, INC."
-0001753681,BYLT,Elite Performance Holding Corp
-0002028177,YOUL,Youlife Group Inc.
-0001690437,BAR,GraniteShares Gold Trust
-"""

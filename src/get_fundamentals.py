@@ -93,4 +93,4 @@ for cik, ticker in cik_list:
 # pprint.pprint(edgar.get_company_facts(cik="320193"))
 
 print(result_df)
-result_df.to_csv("result_df.csv", index=True)
+result_df.to_csv("fundamentals.csv", index=True)

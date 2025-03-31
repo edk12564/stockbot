@@ -66,7 +66,7 @@ if response.status_code == 200:
     df['cik'] = df['cik'].apply(lambda x: str(x).zfill(10))
     df.to_csv('ciks.csv', index=False)
 
-    print(f"Successfully saved {len(df)} companies to sec_companies.csv")
+    print(f"Successfully saved {len(df)} companies to ciks.csv")
 
 else:
     print(f"Error: {response.status_code}")
