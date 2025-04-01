@@ -11,7 +11,7 @@ import sys
 2) Write function to calculate ratios based on raw data in dataframe
 3) Write market cap data to csv with CIKs or Tickers
 4) Write screener using fundamentals data
-4) Setup MongoDB locally to hold our pandas dataframe
+4) Write pandas dataframe to a csv
 5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
 """
 
