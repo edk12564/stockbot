@@ -40,8 +40,6 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
     try:
         if btch > len(cik_tickerr_df) // 10:
             return
-        if btch % 50 == 0 and btch != 0:
-            time.sleep(10)
 
         start = btch * 10
         end = min(start + 10, len(cik_tickerr_df))
@@ -74,11 +72,12 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
         batch_df["market_cap"] = market_caps
         # market_cap_df = pd.concat([market_cap_df, batch_df])
         # market_cap_df.to_csv("market_cap_data.csv", index=False)
-        batch_df.to_csv("market_cap_data.csv", mode = 'a', index=False)
+        batch_df.to_csv("market_cap_data.csv", mode = 'a', header = False, index=False)
 
         # garbage collection after each function call
         del batch_df
         market_caps.clear()
+        cik_ticker_list.clear()
 
     except Exception as e:
         if error_counter < 5:
