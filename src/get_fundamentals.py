@@ -5,11 +5,12 @@ import time
 import json
 import traceback
 import sys
+import numpy as np
 
 """ TODO: 
 1) Plan the filter chain for screening critical and noncritical, keeping noncritical NaNs but not critical NaNs
 2) Write function to calculate ratios based on raw data in dataframe
-3) Write market cap data to csv with CIKs or Tickers
+3) Write market cap data to csv with CIKs or Tickers. Push into dataframe. (TODO)
 4) Write screener using fundamentals data
 4) Write pandas dataframe to a csv
 5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
@@ -24,6 +25,8 @@ Critical Filters: operating_cash_flow_over_total_assets, market_cap_over_operati
 Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales, yearly_share_compensation_over_total_shares
 """
 
+# need to account for market cap data which is a single float instead of a list
+
 # function to get 10ks
 def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units):
     for json_name, column_name in column_mappings[taxonomy][units].items():
@@ -33,8 +36,12 @@ def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units)
             reports = reports_unparsed["units"][units]
             last_ten_year_values = []
             for report in reports:
-                if report["form"] == "10-K":
-                    last_ten_year_values.append(report["val"])
+                try:
+                    if report["form"] == "10-K":
+                        last_ten_year_values.append(report["val"])
+                except Exception as e:
+                    last_ten_year_values.append(np.nan)
+                    print(e)
             if len(last_ten_year_values) > 10:
                 last_ten_year_values = last_ten_year_values[-10:]
             row = dataframe.index.tolist()
@@ -48,13 +55,52 @@ def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units)
 
 # for every cik, update every column in a list of derivative values with some calculation. you need a mapping for column to its calculation for every item in the derivative values list.
 def calculate_derivative_cells(dataframe, cik, calculation_mappings):
-    print("Calculating derivative cells")
     for column, calculation_items in calculation_mappings.items():
-        print("Calculating derivative cells for " + column.upper())
-        for i in range(10):
+        try:
+            print("Calculating derivative cells for " + column.upper())
+            numerator_array = dataframe.at[cik, calculation_items[0]]
+            denominator_array = dataframe.at[cik, calculation_items[1]]
+
+            # check if the value is a single value instead of an array. in that case, make an array of 10 of those values
+            if isinstance(numerator_array, (float, int)) or isinstance(denominator_array, (float, int)):
+                print(f"Scalar value detected for {column}")
+                if isinstance(numerator_array, (float, int)):
+                    if pd.isna(numerator_array):
+                        numerator_array = [np.nan] * 10
+                        print(numerator_array)
+                        continue
+                    else:
+                        numerator_array = [numerator_array] * 10
+                        print(numerator_array)
+                if isinstance(denominator_array, (float, int)):
+                    if pd.isna(denominator_array):
+                        denominator_array = [np.nan] * 10
+                        print(denominator_array)
+                        continue
+                    else:
+                        denominator_array = [denominator_array] * 10
+                        print(denominator_array)
+
+            entries = min(len(numerator_array), len(denominator_array))
             result = []
-            result.append(dataframe.at[cik, calculation_items[0]][i] / dataframe.at[cik, calculation_items[1]][i])
+            for i in range(entries):
+                if pd.isna(denominator_array[i]) or pd.isna(numerator_array[i]) or denominator_array[i] == 0:
+                    result.append(np.nan)
+                else:
+                    result.append(numerator_array[i] / denominator_array[i])
+                    print(numerator_array[i] / denominator_array[i])
+            print(result)
             dataframe.at[cik, column] = result
+        except Exception as e:
+            print(e)
+            dataframe.at[cik, column] = np.nan
+            with open('error.txt', 'a') as file:
+                file.write(f"error in get_fundamentals in calculate_derivative_cells:\n, {e}, \n")
+
+
+
+# def get_sector(dataframe, cik):
+#     pass
 
 # get cik_df
 pd.set_option("display.max_columns", None)
@@ -79,6 +125,18 @@ with open('sec_edgar_key_to_column_names.json', 'r') as file:
 with open('fundamentals_column_to_calculation.json', 'r') as file:
     calculation_mappings = json.load(file)
 
+market_cap_df = pd.read_csv('market_cap_data.csv')
+# dont need this when you rerun get_market_cap. just need for now with current market_cap_data.csv
+# market_cap_df.set_index('cik', inplace=True)
+# handle duplicate ciks in market_cap_df
+market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
+result_df = result_df.merge(
+    market_cap_df[['ticker', 'market_cap']],
+    left_index=True,
+    right_index=True,
+    how='left'
+)
+
 # get the CIKs and add info from each company to result dataframe
 cik_list = list(zip(cik_df["cik"], cik_df["ticker"]))
 for cik, ticker in cik_list:
@@ -87,6 +145,7 @@ for cik, ticker in cik_list:
     get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "USD")
     get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "shares")
     calculate_derivative_cells(result_df, cik, calculation_mappings)
+    # get_sector(result_df, cik)
     print("=" * 60)
     time.sleep(.1)
 
@@ -94,4 +153,5 @@ for cik, ticker in cik_list:
 # pprint.pprint(edgar.get_company_facts(cik="320193"))
 
 print(result_df)
+
 result_df.to_csv("fundamentals.csv", index=True)

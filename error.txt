@@ -1,0 +1,2470 @@
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, object of type 'float' has no len(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 320193, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 789019, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1045810, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1018724, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1652044, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1326801, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1067983, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1318605, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1046179, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1730168, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 59478, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 19617, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 104169, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1403161, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 320193, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 789019, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1045810, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1018724, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1652044, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1326801, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1067983, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1318605, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1046179, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1730168, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 59478, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 19617, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 104169, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1403161, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 884394, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 34088, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1141391, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 731766, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1065280, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 909832, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1341439, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 80424, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 200406, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 354950, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1551152, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1000184, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1577552, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 70858, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 353278, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1283699, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 21344, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 93410, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 2008670, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 937966, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1108524, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1094517, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 858877, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1413329, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 72971, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 51143, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 901832, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 63908, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 310158, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 40545, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1306965, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1114448, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1707925, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1321655, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1089113, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 77476, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 732717, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 97745, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1467373, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 895421, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1067839, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 732712, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1035267, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1744489, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 101829, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1393818, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 804328, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 886982, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 796343, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1737806, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 1061736, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 896878, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 

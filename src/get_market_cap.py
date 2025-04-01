@@ -31,6 +31,7 @@ import finnhub
 import pandas as pd
 import time
 import requests
+import numpy as np
 
 # 1) clear the file at the beginning of your script
 # 2) run in batches and read/update your file as you go
@@ -58,20 +59,18 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
                     print(f"Market Cap for {ticker}: ${market_cap}")
                 else:
                     print("Market Cap data not found")
-                    market_caps.append(float("nan"))
+                    market_caps.append(np.nan)
                 time.sleep(1)
             except Exception as e:
                 if "403" in str(e):
                     print("Received 403 Forbidden error - continuing anyway")
-                    market_caps.append(float("nan"))
+                    market_caps.append(np.nan)
 
         # append batch_df to current market_cap_df
         batch_df = pd.DataFrame()
-        batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end]
+        batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end].apply(lambda x: str(x).zfill(10))
         batch_df["ticker"] = cik_tickerr_df["ticker"].iloc[start: end]
         batch_df["market_cap"] = market_caps
-        # market_cap_df = pd.concat([market_cap_df, batch_df])
-        # market_cap_df.to_csv("market_cap_data.csv", index=False)
         batch_df.to_csv("market_cap_data.csv", mode = 'a', header = False, index=False)
 
         # garbage collection after each function call
@@ -88,10 +87,11 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
             with open('error.txt', 'a') as file:
                 file.write(f"{e}, {current_cik}\n")
 
-
 # clear the market_cap_data.csv file but keep headers
 df_header = pd.read_csv('market_cap_data.csv', nrows=0)
+df_header.set_index('cik', inplace=True)
 df_header.to_csv('market_cap_data.csv', index=False)
+
 
 finnhub_client = finnhub.Client(api_key="cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg")
 
@@ -101,3 +101,5 @@ batch = 0
 while batch <= len(cik_ticker_df) // 10:
     get_market_cap(batch, cik_ticker_df,0)
     batch += 1
+
+
