@@ -17,12 +17,15 @@ import numpy as np
 """
 
 """ Issues:
-there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues. there are also CIKs that represent etp's that don't have financial information. we can account for key errors by keeping the default NaN values, and use a critical and noncritical filter chain. remove NaN in the critical filter but keep it in for the noncritical filter. 
+1) there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues. there are also CIKs that represent etp's that don't have financial information. we can account for key errors by keeping the default NaN values, and use a critical and noncritical filter chain. remove NaN in the critical filter but keep it in for the noncritical filter. 
+2) there are companies like REED's (CIK 1140215) where "PaymentsForRepurchaseOfCommonStock" has multiple entries for the same fiscal year for 10-Ks. The filing date looks right but the fy field is wrong. Sometimes there are doubles for the same filing date. Not sure if we can trust this data. Leave this out for now.
+3) sharebased compensation is also not matching with real 10-Ks. 
+4) Some tickers give 403 errors from finnhub (fixed)
 """
 
 """
 Critical Filters: operating_cash_flow_over_total_assets, market_cap_over_operating_cash_flow
-Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales, yearly_share_compensation_over_total_shares
+Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales
 """
 
 # need to account for market cap data which is a single float instead of a list
@@ -63,7 +66,7 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
 
             # check if the value is a single value instead of an array. in that case, make an array of 10 of those values
             if isinstance(numerator_array, (float, int)) or isinstance(denominator_array, (float, int)):
-                print(f"Scalar value detected for {column}")
+                print(f"Single value detected for {column}")
                 if isinstance(numerator_array, (float, int)):
                     if pd.isna(numerator_array):
                         numerator_array = [np.nan] * 10
@@ -97,8 +100,6 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
             with open('error.txt', 'a') as file:
                 file.write(f"error in get_fundamentals in calculate_derivative_cells:\n, {e}, \n")
 
-
-
 # def get_sector(dataframe, cik):
 #     pass
 
@@ -108,12 +109,12 @@ edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('ciks.csv')
 
 # make the result dataframe to build out
-result_columns = ["cik", "ticker", "sector", "operating_cash_flow", "free_cash_flow",
+result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
                   "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
-                  "current_assets", "total_debt", "operating_cash_flow_over_total_assets", "short_interest",
-                  "market_cap_to_sales", "yearly_share_compensation_over_total_shares", "assets",
-                  "yearly_share_compensation", "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding", "payments_for_repurchasing_shares", "payments_for_repurchasing_shares_over_market_cap", "market_cap", "market_cap_over_operating_cash_flow"]
+                  "current_assets", "total_debt", "operating_cash_flow_over_total_assets",
+                  "market_cap_to_sales", "assets",
+                  "net_cash_for_investments", "debt_service", "net_cash_for_financing",
+                  "liabilities", "sales", "shares_outstanding", "market_cap", "market_cap_over_operating_cash_flow"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)

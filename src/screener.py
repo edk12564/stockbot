@@ -48,6 +48,5 @@ result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow",
 result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
 result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", .2, "<")
 result_5 = low_priority_screen(result_4, "market_cap_to_sales", 10, "<")
-result_6 = low_priority_screen(result_5, "yearly_share_compensation_over_total_shares", .05, "<")
 
-result_6.to_csv('screen_results.csv', index=False)
+result_5.to_csv('screen_results.csv', index=False)
