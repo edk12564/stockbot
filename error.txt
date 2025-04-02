@@ -3686,3 +3686,379 @@ error in get_fundamentals in calculate_derivative_cells:
 , 'market_cap', 
 error in get_fundamentals in calculate_derivative_cells:
 , 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(), 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 

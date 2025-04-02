@@ -22,6 +22,7 @@ import numpy as np
 3) sharebased compensation is also not matching with real 10-Ks. 
 4) Some tickers give 403 errors from finnhub (fixed)
 5) pandas giving "must have equal length keys and values when setting with an iterable". thought .at fixed this but it doesn't. swapped to .iat[] for storing arrays in cells. 
+6) merging the market_cap_df and result_df was causing issues because the columns existed in both. fixed that by removing market_cap and ticker from result_df initially. 
 """
 
 """
@@ -81,7 +82,7 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
                     else:
                         numerator_array = [numerator_array] * 10
                         print(numerator_array)
-                if isinstance(denominator_array, (float, int)):
+                if isinstance(denominator_array, (float, int)) or not denominator_array:
                     if pd.isna(denominator_array):
                         denominator_array = [np.nan] * 10
                         print(denominator_array)
@@ -97,7 +98,6 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
                     result.append(np.nan)
                 else:
                     result.append(numerator_array[i] / denominator_array[i])
-                    print(numerator_array[i] / denominator_array[i])
             print(result)
             row_pos_final = dataframe.index.get_loc(cik)
             col_pos_final = dataframe.columns.get_loc(column)
@@ -117,12 +117,12 @@ edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('ciks.csv')
 
 # make the result dataframe to build out
-result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
+result_columns = ["cik", "operating_cash_flow", "free_cash_flow",
                   "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets",
                   "market_cap_to_sales", "assets",
                   "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding", "market_cap", "market_cap_over_operating_cash_flow"]
+                  "liabilities", "sales", "shares_outstanding", "market_cap_over_operating_cash_flow"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
