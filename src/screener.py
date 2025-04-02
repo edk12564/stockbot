@@ -23,9 +23,6 @@ def high_priority_screen(dataframe, column, limit, operator):
     else:
         return "That is not a valid operator. Use > or <."
 
-    nan_results = fundamentals[fundamentals[f"{column}_last"].isnull()]
-    result = pd.concat([result, nan_results])
-
     return result
 
 def low_priority_screen(dataframe, column, limit, operator):
@@ -43,6 +40,9 @@ def low_priority_screen(dataframe, column, limit, operator):
         return "<= is not a valid operator. Use > or <."
     else:
         return "That is not a valid operator. Use > or <."
+
+    nan_results = fundamentals[fundamentals[f"{column}_last"].isnull()]
+    result = pd.concat([result, nan_results])
 
     return result
 
@@ -71,8 +71,8 @@ for column in columns_to_process:
     fundamentals[new_column] = fundamentals[column].apply(extract_last)
 
 result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", .1, ">")
-result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow", 20, "<")
-result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", .8, "<")
+result_2 = high_priority_screen(fundamentals, "market_cap_over_operating_cash_flow", 40, "<")
+result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", -.2, ">")
 result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", .2, "<")
 result_5 = low_priority_screen(result_4, "market_cap_to_sales", 20, "<")
 
