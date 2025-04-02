@@ -21,6 +21,7 @@ import numpy as np
 2) there are companies like REED's (CIK 1140215) where "PaymentsForRepurchaseOfCommonStock" has multiple entries for the same fiscal year for 10-Ks. The filing date looks right but the fy field is wrong. Sometimes there are doubles for the same filing date. Not sure if we can trust this data. Leave this out for now.
 3) sharebased compensation is also not matching with real 10-Ks. 
 4) Some tickers give 403 errors from finnhub (fixed)
+5) pandas giving "must have equal length keys and values when setting with an iterable". thought .at fixed this but it doesn't. swapped to .iat[] for storing arrays in cells. 
 """
 
 """
@@ -47,8 +48,10 @@ def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units)
                     print(e)
             if len(last_ten_year_values) > 10:
                 last_ten_year_values = last_ten_year_values[-10:]
-            row = dataframe.index.tolist()
-            dataframe.at[row[0], column_name] = last_ten_year_values
+            # Below might fix issue
+            row_pos = dataframe.index.get_loc(cik)
+            col_pos = dataframe.columns.get_loc(column_name)
+            dataframe.iat[row_pos, col_pos] = last_ten_year_values
             print(last_ten_year_values)
         except Exception as e:
             print(e)
@@ -61,8 +64,11 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
     for column, calculation_items in calculation_mappings.items():
         try:
             print("Calculating derivative cells for " + column.upper())
-            numerator_array = dataframe.at[cik, calculation_items[0]]
-            denominator_array = dataframe.at[cik, calculation_items[1]]
+            row_pos = dataframe.index.get_loc(cik)
+            col_pos_num = dataframe.columns.get_loc(calculation_items[0])
+            col_pos_den = dataframe.columns.get_loc(calculation_items[1])
+            numerator_array = dataframe.iat[row_pos, col_pos_num]
+            denominator_array = dataframe.iat[row_pos, col_pos_den]
 
             # check if the value is a single value instead of an array. in that case, make an array of 10 of those values
             if isinstance(numerator_array, (float, int)) or isinstance(denominator_array, (float, int)):
@@ -93,7 +99,9 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
                     result.append(numerator_array[i] / denominator_array[i])
                     print(numerator_array[i] / denominator_array[i])
             print(result)
-            dataframe.at[cik, column] = result
+            row_pos_final = dataframe.index.get_loc(cik)
+            col_pos_final = dataframe.columns.get_loc(column)
+            dataframe.iat[row_pos_final, col_pos_final] = result
         except Exception as e:
             print(e)
             dataframe.at[cik, column] = np.nan
@@ -127,8 +135,7 @@ with open('fundamentals_column_to_calculation.json', 'r') as file:
     calculation_mappings = json.load(file)
 
 market_cap_df = pd.read_csv('market_cap_data.csv')
-# dont need this when you rerun get_market_cap. just need for now with current market_cap_data.csv
-# market_cap_df.set_index('cik', inplace=True)
+market_cap_df.set_index('cik', inplace=True)
 # handle duplicate ciks in market_cap_df
 market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
 result_df = result_df.merge(

@@ -2468,3 +2468,1221 @@ error in get_fundamentals in calculate_derivative_cells:
 , 0, 
 error in get_fundamentals in calculate_derivative_cells:
 , 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 0, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, Must have equal len keys and value when setting with an iterable, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, iAt based indexing can only have integer indexers, 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
+error in get_fundamentals in calculate_derivative_cells:
+, 'market_cap', 
