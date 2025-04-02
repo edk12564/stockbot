@@ -23,12 +23,14 @@ import numpy as np
 4) Some tickers give 403 errors from finnhub (fixed)
 5) pandas giving "must have equal length keys and values when setting with an iterable". thought .at fixed this but it doesn't. swapped to .iat[] for storing arrays in cells. 
 6) merging the market_cap_df and result_df was causing issues because the columns existed in both. fixed that by removing market_cap and ticker from result_df initially. 
+7) some companies like googl just dont work for some reason. i get the iat error but not sure why. i figured it out. it gives the iat error when you are trying to put in an empty array. the fact is, alot of companies have different field names in their companyconcepts json. googl doesn't have 
 """
 
 """
 Critical Filters: operating_cash_flow_over_total_assets, market_cap_over_operating_cash_flow
 Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales
 """
+
 
 # need to account for market cap data which is a single float instead of a list
 
@@ -49,16 +51,16 @@ def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units)
                     print(e)
             if len(last_ten_year_values) > 10:
                 last_ten_year_values = last_ten_year_values[-10:]
-            # Below might fix issue
             row_pos = dataframe.index.get_loc(cik)
             col_pos = dataframe.columns.get_loc(column_name)
             dataframe.iat[row_pos, col_pos] = last_ten_year_values
             print(last_ten_year_values)
         except Exception as e:
-            print(e)
+            # print(e)
             # traceback.print_exc(file=sys.stdout) # this is ok to be commented for now
             pass
         time.sleep(.1)
+
 
 # for every cik, update every column in a list of derivative values with some calculation. you need a mapping for column to its calculation for every item in the derivative values list.
 def calculate_derivative_cells(dataframe, cik, calculation_mappings):
@@ -108,6 +110,7 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
             with open('error.txt', 'a') as file:
                 file.write(f"error in get_fundamentals in calculate_derivative_cells:\n, {e}, \n")
 
+
 # def get_sector(dataframe, cik):
 #     pass
 
@@ -117,7 +120,7 @@ edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('ciks.csv')
 
 # make the result dataframe to build out
-result_columns = ["cik", "operating_cash_flow", "free_cash_flow",
+result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
                   "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets",
                   "market_cap_to_sales", "assets",
@@ -138,28 +141,63 @@ market_cap_df = pd.read_csv('market_cap_data.csv')
 market_cap_df.set_index('cik', inplace=True)
 # handle duplicate ciks in market_cap_df
 market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
-result_df = result_df.merge(
-    market_cap_df[['ticker', 'market_cap']],
-    left_index=True,
-    right_index=True,
-    how='left'
-)
 
-# get the CIKs and add info from each company to result dataframe
+# Create the fundamentals.csv file with headers
+with open('fundamentals.csv', 'w') as f:
+    # Write the header row (all column names including 'cik' which will be the index)
+    header_columns = ['cik'] + list(result_df.columns)
+    f.write(','.join(header_columns) + '\n')
+
+# Process CIKs in batches of 10
+batch_size = 10
 cik_list = list(zip(cik_df["cik"], cik_df["ticker"]))
-for cik, ticker in cik_list:
-    print("=" * 60)
-    print(f"Getting data for CIK:{cik} TICKER: {ticker}")
-    get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "USD")
-    get_data_over_past_10years(result_df, cik, column_mappings, "us-gaap", "shares")
-    calculate_derivative_cells(result_df, cik, calculation_mappings)
-    # get_sector(result_df, cik)
-    print("=" * 60)
-    time.sleep(.1)
+total_ciks = len(cik_list)
+batch_count = (total_ciks + batch_size - 1) // batch_size  # Ceiling division
 
-# test
-# pprint.pprint(edgar.get_company_facts(cik="320193"))
+for batch_num in range(batch_count):
+    print(f"Processing batch {batch_num + 1} of {batch_count}")
 
-print(result_df)
+    # Get the current batch of CIKs
+    start = batch_num * batch_size
+    end = min(start + batch_size, total_ciks)
+    current_batch = cik_list[start:end]
 
-result_df.to_csv("fundamentals.csv", index=True)
+    # Create a temporary DataFrame for this batch
+    batch_columns = list(result_df.columns)
+    batch_df = pd.DataFrame(columns=batch_columns)
+    batch_df['cik'] = [cik for cik, _ in current_batch]
+    batch_df['ticker'] = [ticker for _, ticker in current_batch]
+    batch_df.set_index('cik', inplace=True)
+
+    # Merge market cap data for this batch
+    batch_df = batch_df.merge(
+        market_cap_df[['market_cap']],  # No need to merge 'ticker' since we already added it
+        left_index=True,
+        right_index=True,
+        how='left'
+    )
+
+    # Process each company in the batch
+    for cik, ticker in current_batch:
+        print("=" * 60)
+        print(f"Getting data for CIK:{cik} TICKER: {ticker}")
+        get_data_over_past_10years(batch_df, cik, column_mappings, "us-gaap", "USD")
+        get_data_over_past_10years(batch_df, cik, column_mappings, "us-gaap", "shares")
+        calculate_derivative_cells(batch_df, cik, calculation_mappings)
+        # get_sector(batch_df, cik)
+        print("=" * 60)
+        time.sleep(.1)
+
+    # Write the batch to the CSV file
+    batch_df.to_csv('fundamentals.csv', mode='a', header=False)
+
+    print(f"Batch {batch_num + 1} completed and written to fundamentals.csv")
+    print(f"Processed {end} of {total_ciks} companies so far")
+
+    # Free up memory
+    del batch_df
+
+    # Add a short pause between batches
+    time.sleep(.5)
+
+print("All batches processed successfully!")
