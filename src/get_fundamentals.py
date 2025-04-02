@@ -24,6 +24,9 @@ import numpy as np
 5) pandas giving "must have equal length keys and values when setting with an iterable". thought .at fixed this but it doesn't. swapped to .iat[] for storing arrays in cells. 
 6) merging the market_cap_df and result_df was causing issues because the columns existed in both. fixed that by removing market_cap and ticker from result_df initially. 
 7) some companies like googl just dont work for some reason. i get the iat error but not sure why. i figured it out. it gives the iat error when you are trying to put in an empty array. the fact is, alot of companies have different field names in their companyconcepts json. googl doesn't have 
+8) free cash flow and operating cash flow over total assets are missing from fundamentals.csv. fixed operating cash flow issue by adding it to the mappings. free cash flow can be added too by finding the correct field but not critical.
+9) there is a random number at the end of every row that doesn't seem to belong to a column. this is the market cap from merging. I might have fixed this by adding market_cap back into the batch_df columns but i'm not sure until I run get_fundamentals again. so lets hard write it in for now. it didnt fix it, but i did the extra step of using update() instead of merge(). 
+10) screener was shifting values over but that was because market_cap didnt exist. fixed that but check one more time if number 9 works without hard writing the column name.
 """
 
 """
@@ -125,7 +128,7 @@ result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
                   "current_assets", "total_debt", "operating_cash_flow_over_total_assets",
                   "market_cap_to_sales", "assets",
                   "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding", "market_cap_over_operating_cash_flow"]
+                  "liabilities", "sales", "shares_outstanding", "market_cap_over_operating_cash_flow", "market_cap"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
@@ -144,7 +147,6 @@ market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
 
 # Create the fundamentals.csv file with headers
 with open('fundamentals.csv', 'w') as f:
-    # Write the header row (all column names including 'cik' which will be the index)
     header_columns = ['cik'] + list(result_df.columns)
     f.write(','.join(header_columns) + '\n')
 
@@ -152,7 +154,7 @@ with open('fundamentals.csv', 'w') as f:
 batch_size = 10
 cik_list = list(zip(cik_df["cik"], cik_df["ticker"]))
 total_ciks = len(cik_list)
-batch_count = (total_ciks + batch_size - 1) // batch_size  # Ceiling division
+batch_count = (total_ciks + batch_size - 1) // batch_size
 
 for batch_num in range(batch_count):
     print(f"Processing batch {batch_num + 1} of {batch_count}")
@@ -165,17 +167,18 @@ for batch_num in range(batch_count):
     # Create a temporary DataFrame for this batch
     batch_columns = list(result_df.columns)
     batch_df = pd.DataFrame(columns=batch_columns)
-    batch_df['cik'] = [cik for cik, _ in current_batch]
-    batch_df['ticker'] = [ticker for _, ticker in current_batch]
+    batch_df['cik'] = [cik for cik, ticker in current_batch]
+    batch_df['ticker'] = [ticker for cik, ticker in current_batch]
     batch_df.set_index('cik', inplace=True)
 
-    # Merge market cap data for this batch
-    batch_df = batch_df.merge(
-        market_cap_df[['market_cap']],  # No need to merge 'ticker' since we already added it
-        left_index=True,
-        right_index=True,
-        how='left'
-    )
+    # # Merge market cap data for this batch
+    # batch_df = batch_df.merge(
+    #     market_cap_df[['market_cap']],
+    #     left_index=True,
+    #     right_index=True,
+    #     how='left'
+    # )
+    batch_df.update(market_cap_df)
 
     # Process each company in the batch
     for cik, ticker in current_batch:
@@ -191,13 +194,11 @@ for batch_num in range(batch_count):
     # Write the batch to the CSV file
     batch_df.to_csv('fundamentals.csv', mode='a', header=False)
 
-    print(f"Batch {batch_num + 1} completed and written to fundamentals.csv")
-    print(f"Processed {end} of {total_ciks} companies so far")
-
     # Free up memory
     del batch_df
-
-    # Add a short pause between batches
     time.sleep(.5)
+
+    print(f"Batch {batch_num + 1} completed and written to fundamentals.csv")
+    print(f"Processed {end} of {total_ciks} companies so far")
 
 print("All batches processed successfully!")
