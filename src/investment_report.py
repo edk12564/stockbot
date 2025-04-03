@@ -77,6 +77,72 @@ class SECDataAnalyzer:
 
         return context
 
+
+def _load_prompt_template() -> str:
+    """Load the prompt template from improved_prompt.md or fallback to company-info.md"""
+    # First try loading from improved_prompt.md
+    try:
+        prompt_path = os.path.join(os.path.dirname(__file__), "improved_prompt.md")
+        with open(prompt_path, "r") as f:
+            template = f.read()
+            print("Loaded improved prompt template from improved_prompt.md")
+            return template
+    except Exception as e:
+        print(f"Error loading improved prompt template: {e}")
+
+    # Fall back to company-info.md
+    try:
+        with open("company-info.md", "r") as f:
+            template = f.read()
+            print("Loaded original prompt template from company-info.md")
+            return template
+    except Exception as e:
+        print(f"Error loading original prompt template: {e}")
+        print("Using default template as fallback")
+
+        # Default template as last resort
+        return """{CONTEXT}
+
+Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. I follow Warren Buffett's value investing philosophy of buying great companies at reasonable prices.
+
+Please evaluate {TICKER_NAME} against these key criteria:
+1. **Financial Health**:
+- Analyze the 10-year historical trends in assets, liabilities, and cash flows
+- Evaluate debt levels and service capacity
+- Assess working capital management (current assets vs liabilities)
+- Review operating cash flow trends
+
+2. **Growth and Efficiency**:
+- Analyze revenue growth trends
+- Evaluate cost management and profit margins
+- Assess capital allocation efficiency
+- Review share-based compensation trends
+
+3. **Competitive Position**:
+- Market share and industry position
+- Competitive advantages and moat
+- Threats and risks
+- Management quality and track record
+
+4. **Valuation**:
+- Current valuation metrics
+- Historical valuation trends
+- Comparison with industry peers
+- Margin of safety assessment
+
+Include the following sections in your report:
+1. **Executive Summary**: Key findings and investment thesis
+2. **Company Overview**: Business model and competitive position
+3. **Financial Analysis**: Detailed analysis of historical financial data
+4. **Growth and Efficiency**: Analysis of growth metrics and operational efficiency
+5. **Risk Assessment**: Key risks and mitigation strategies
+6. **Valuation Analysis**: Current valuation and historical context
+7. **Investment Recommendation**: Clear buy/hold/sell with confidence level
+
+Format the report in markdown and use only information from the provided context and verifiable facts about {TICKER_NAME}.
+"""
+
+
 class InvestmentReportGenerator:
     def __init__(self, persist_directory: str = "chroma_db"):
         """Initialize the generator with ChromaDB connection"""
@@ -110,71 +176,7 @@ class InvestmentReportGenerator:
             sys.exit(1)
 
         # Load the improved prompt template
-        self.prompt_template = self._load_prompt_template()
-
-    def _load_prompt_template(self) -> str:
-        """Load the prompt template from improved_prompt.md or fallback to company-info.md"""
-        # First try loading from improved_prompt.md
-        try:
-            prompt_path = os.path.join(os.path.dirname(__file__), "improved_prompt.md")
-            with open(prompt_path, "r") as f:
-                template = f.read()
-                print("Loaded improved prompt template from improved_prompt.md")
-                return template
-        except Exception as e:
-            print(f"Error loading improved prompt template: {e}")
-
-        # Fall back to company-info.md
-        try:
-            with open("company-info.md", "r") as f:
-                template = f.read()
-                print("Loaded original prompt template from company-info.md")
-                return template
-        except Exception as e:
-            print(f"Error loading original prompt template: {e}")
-            print("Using default template as fallback")
-
-            # Default template as last resort
-            return """{CONTEXT}
-
-Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. I follow Warren Buffett's value investing philosophy of buying great companies at reasonable prices.
-
-Please evaluate {TICKER_NAME} against these key criteria:
-1. **Financial Health**:
-   - Analyze the 10-year historical trends in assets, liabilities, and cash flows
-   - Evaluate debt levels and service capacity
-   - Assess working capital management (current assets vs liabilities)
-   - Review operating cash flow trends
-
-2. **Growth and Efficiency**:
-   - Analyze revenue growth trends
-   - Evaluate cost management and profit margins
-   - Assess capital allocation efficiency
-   - Review share-based compensation trends
-
-3. **Competitive Position**:
-   - Market share and industry position
-   - Competitive advantages and moat
-   - Threats and risks
-   - Management quality and track record
-
-4. **Valuation**:
-   - Current valuation metrics
-   - Historical valuation trends
-   - Comparison with industry peers
-   - Margin of safety assessment
-
-Include the following sections in your report:
-1. **Executive Summary**: Key findings and investment thesis
-2. **Company Overview**: Business model and competitive position
-3. **Financial Analysis**: Detailed analysis of historical financial data
-4. **Growth and Efficiency**: Analysis of growth metrics and operational efficiency
-5. **Risk Assessment**: Key risks and mitigation strategies
-6. **Valuation Analysis**: Current valuation and historical context
-7. **Investment Recommendation**: Clear buy/hold/sell with confidence level
-
-Format the report in markdown and use only information from the provided context and verifiable facts about {TICKER_NAME}.
-"""
+        self.prompt_template = _load_prompt_template()
 
     def get_articles_for_ticker(self, ticker: str, max_articles: int = 3) -> List[Dict[str, Any]]:
         """Retrieve articles related to the ticker from ChromaDB"""
@@ -239,6 +241,7 @@ Format the report in markdown and use only information from the provided context
         context = self.format_context(ticker, articles)
         prompt = self.prepare_prompt(ticker, context)
 
+        print(prompt)
         print("Sending query to DeepSeek. This may take a moment...")
         try:
             # Generate report using DeepSeek
@@ -266,8 +269,8 @@ def main():
     report = generator.generate_report(ticker)
 
     # Save report to file
-    filename = f"{ticker}_investment_report.md"
-    with open(filename, "w") as f:
+    filename = f"reports/{ticker}_investment_report.md"
+    with open(filename, "w+") as f:
         f.write(report)
 
     print(f"\nReport generated and saved to {filename}")
