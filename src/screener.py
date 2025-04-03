@@ -76,4 +76,4 @@ result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operatin
 result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", .2, "<")
 result_5 = low_priority_screen(result_4, "market_cap_to_sales", 20, "<")
 
-result_5.to_csv('screen_results.csv', index=False)
+result_5.to_csv('sec_data/screen_results.csv', index=False)

@@ -192,7 +192,7 @@ for batch_num in range(batch_count):
         time.sleep(.1)
 
     # Write the batch to the CSV file
-    batch_df.to_csv('fundamentals.csv', mode='a', header=False)
+    batch_df.to_csv('sec_data/fundamentals.csv', mode='a', header=False)
 
     # Free up memory
     del batch_df
