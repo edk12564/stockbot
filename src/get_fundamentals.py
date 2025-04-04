@@ -120,7 +120,7 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
 # get cik_df
 pd.set_option("display.max_columns", None)
 edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
-cik_df = pd.read_csv('ciks.csv')
+cik_df = pd.read_csv('sec_data/ciks.csv')
 
 # make the result dataframe to build out
 result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
@@ -140,13 +140,13 @@ with open('edgar_column_mappings.json', 'r') as file:
 with open('fundamentals_derivative_mapping.json', 'r') as file:
     calculation_mappings = json.load(file)
 
-market_cap_df = pd.read_csv('market_cap_data.csv')
+market_cap_df = pd.read_csv('sec_data/market_cap_data.csv')
 market_cap_df.set_index('cik', inplace=True)
 # handle duplicate ciks in market_cap_df
 market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
 
 # Create the fundamentals.csv file with headers
-with open('fundamentals.csv', 'w') as f:
+with open('sec_data/fundamentals.csv', 'w') as f:
     header_columns = ['cik'] + list(result_df.columns)
     f.write(','.join(header_columns) + '\n')
 

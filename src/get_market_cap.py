@@ -71,7 +71,7 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
         batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end].apply(lambda x: str(x).zfill(10))
         batch_df["ticker"] = cik_tickerr_df["ticker"].iloc[start: end]
         batch_df["market_cap"] = market_caps
-        batch_df.to_csv("market_cap_data.csv", mode = 'a', header = False, index=False)
+        batch_df.to_csv("sec_data/market_cap_data.csv", mode = 'a', header = False, index=False)
 
         # garbage collection after each function call
         del batch_df
@@ -88,14 +88,14 @@ def get_market_cap(btch, cik_tickerr_df, error_counter):
                 file.write(f"{e}, {current_cik}\n")
 
 # clear the market_cap_data.csv file but keep headers
-df_header = pd.read_csv('market_cap_data.csv', nrows=0)
+df_header = pd.read_csv('sec_data/market_cap_data.csv', nrows=0)
 df_header.set_index('cik', inplace=True)
-df_header.to_csv('market_cap_data.csv', index=False)
+df_header.to_csv('sec_data/market_cap_data.csv', index=False)
 
 
 finnhub_client = finnhub.Client(api_key="cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg")
 
-cik_ticker_df = pd.read_csv('ciks.csv')
+cik_ticker_df = pd.read_csv('sec_data/ciks.csv')
 batch = 0
 
 while batch <= len(cik_ticker_df) // 10:

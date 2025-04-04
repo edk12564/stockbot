@@ -46,7 +46,7 @@ def low_priority_screen(dataframe, column, limit, operator):
 
     return result
 
-fundamentals = pd.read_csv("fundamentals.csv")
+fundamentals = pd.read_csv("sec_data/fundamentals.csv")
 
 columns_to_process = [
     "operating_cash_flow_over_total_assets",
