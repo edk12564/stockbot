@@ -134,10 +134,10 @@ result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
 
 # import column names from json
-with open('sec_edgar_key_to_column_names.json', 'r') as file:
+with open('edgar_column_mappings.json', 'r') as file:
     column_mappings = json.load(file)
 
-with open('fundamentals_column_to_calculation.json', 'r') as file:
+with open('fundamentals_derivative_mapping.json', 'r') as file:
     calculation_mappings = json.load(file)
 
 market_cap_df = pd.read_csv('market_cap_data.csv')
