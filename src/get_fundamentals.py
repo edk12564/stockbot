@@ -14,6 +14,7 @@ import numpy as np
 4) Write screener using fundamentals data
 4) Write pandas dataframe to a csv
 5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
+6) Make the fundamentals and screen_results csvs have past 10 years in their columns. This will better inform deepseek about your information. 
 """
 
 """ Issues:

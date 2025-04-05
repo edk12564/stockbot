@@ -9,7 +9,7 @@ import glob
 from datetime import datetime
 
 class SECDataAnalyzer:
-    def __init__(self, sec_data_dir: str = "sec_data"):
+    def __init__(self, sec_data_dir: str = "sec_data/screened_company_fundamentals"):
         """Initialize the SEC data analyzer"""
         self.sec_data_dir = sec_data_dir
         self.metric_data = {}
@@ -253,25 +253,28 @@ Format the report in markdown and use only information from the provided context
             return f"## Error\nFailed to generate report: {e}"
 
 def main():
-    """Main function to run the investment report generator"""
-    parser = argparse.ArgumentParser(description='Generate investment reports using DeepSeek')
-    parser.add_argument('ticker', type=str, help='Stock ticker symbol (e.g., AAPL, MSFT)')
-    args = parser.parse_args()
+    screen_df = pd.read_csv("sec_data/screen_results.csv")
+    for idx in screen_df.index:
+        row_df = screen_df.loc[[idx]]
+        ticker = row_df["ticker"].iloc[0]
+        # parser = argparse.ArgumentParser(description='Generate investment reports using DeepSeek')
+        # parser.add_argument('ticker', type=str, help='Stock ticker symbol (e.g., AAPL, MSFT)')
+        # args = parser.parse_args()
 
-    print("Enhanced Investment Report Generator")
-    print("=" * 40)
+        print("Enhanced Investment Report Generator")
+        print("=" * 40)
 
-    ticker = args.ticker.strip().upper()
-    generator = InvestmentReportGenerator()
-    report = generator.generate_report(ticker)
+        # ticker = args.ticker.strip().upper()
+        generator = InvestmentReportGenerator()
+        report = generator.generate_report(ticker)
 
-    # Save report to file
-    filename = f"{ticker}_investment_report.md"
-    with open(filename, "w") as f:
-        f.write(report)
+        # Save report to file
+        filename = f"sec_data/screened_company_investment_reports/{ticker}_investment_report.md"
+        with open(filename, "w") as f:
+            f.write(report)
 
-    print(f"\nReport generated and saved to {filename}")
-    print(f"\nPreview:\n{report[:500]}...\n")
+        print(f"\nReport generated and saved to {filename}")
+        print(f"\nPreview:\n{report[:500]}...\n")
 
 if __name__ == "__main__":
     main()

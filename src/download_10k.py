@@ -26,6 +26,7 @@ def get_10k_filing_for_cik(cik):
     formatted_cik = str(cik).zfill(10)
 
     os.makedirs('sec_data', exist_ok=True)
+    os.makedirs('sec_data/10K', exist_ok=True)
 
     # SEC Edgar company filings search URL
     search_url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-K&count=1"
@@ -317,20 +318,44 @@ def load_to_vev(cik, ticker):
     persist_directory = "chroma_db"
     client = chromadb.PersistentClient(path=persist_directory)
     collection = client.get_or_create_collection("10K-latest")
+
     try:
         with open(f"sec_data/10K/{cik}.json", "r") as file:
             data = json.load(file)
-            ids = [f"{cik}-{i}" for i in range(1, len(data['chunks']) + 1)]
-            metadata = [{"page": str(i), "ticker": ticker, "cik": cik} for i in
-                         range(1, len(data["chunks"]) + 1)]
-            collection.add(ids, documents=data['chunks'], metadatas=metadata)
+
+            # Calculate total chunks
+            total_chunks = len(data['chunks'])
+
+            # Define max batch size (stay under ChromaDB's limit)
+            max_batch_size = 150
+
+            # Process in batches
+            for i in range(0, total_chunks, max_batch_size):
+                # Get the current batch
+                end_idx = min(i + max_batch_size, total_chunks)
+                batch_chunks = data['chunks'][i:end_idx]
+
+                # Create IDs and metadata for this batch
+                batch_ids = [f"{cik}-{j + 1}" for j in range(i, end_idx)]
+                batch_metadata = [{"page": str(j + 1), "ticker": ticker, "cik": cik}
+                                  for j in range(i, end_idx)]
+
+                # Add this batch to the collection
+                collection.add(
+                    ids=batch_ids,
+                    documents=batch_chunks,
+                    metadatas=batch_metadata
+                )
+
+                print(f"Added batch {i // max_batch_size + 1} for CIK {cik}: chunks {i + 1}-{end_idx}")
+
     except FileNotFoundError:
         traceback.print_exc()
 
 
 if __name__ == "__main__":
-    ciks = pd.read_csv("ciks.csv").set_index("cik")
+    ciks = pd.read_csv("sec_data/screen_results.csv").set_index("cik")
     print(ciks.head(10))
-    for cik, row in ciks.head(10).iterrows():
+    for cik, row in ciks.iterrows():
         get_and_parse_10k_for_cik(cik, row["ticker"])
         load_to_vev(cik, row["ticker"])
