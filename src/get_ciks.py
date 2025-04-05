@@ -64,7 +64,7 @@ if response.status_code == 200:
 
     df = pd.DataFrame(companies)
     df['cik'] = df['cik'].apply(lambda x: str(x).zfill(10))
-    df.to_csv('ciks.csv', index=False)
+    df.to_csv('sec_data/ciks.csv', index=False)
 
     print(f"Successfully saved {len(df)} companies to ciks.csv")
 

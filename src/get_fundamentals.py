@@ -14,6 +14,7 @@ import numpy as np
 4) Write screener using fundamentals data
 4) Write pandas dataframe to a csv
 5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
+6) Make the fundamentals and screen_results csvs have past 10 years in their columns. This will better inform deepseek about your information. 
 """
 
 """ Issues:
@@ -120,7 +121,7 @@ def calculate_derivative_cells(dataframe, cik, calculation_mappings):
 # get cik_df
 pd.set_option("display.max_columns", None)
 edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
-cik_df = pd.read_csv('ciks.csv')
+cik_df = pd.read_csv('sec_data/ciks.csv')
 
 # make the result dataframe to build out
 result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
@@ -134,19 +135,19 @@ result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
 
 # import column names from json
-with open('sec_edgar_key_to_column_names.json', 'r') as file:
+with open('edgar_column_mappings.json', 'r') as file:
     column_mappings = json.load(file)
 
-with open('fundamentals_column_to_calculation.json', 'r') as file:
+with open('fundamentals_derivative_mapping.json', 'r') as file:
     calculation_mappings = json.load(file)
 
-market_cap_df = pd.read_csv('market_cap_data.csv')
+market_cap_df = pd.read_csv('sec_data/market_cap_data.csv')
 market_cap_df.set_index('cik', inplace=True)
 # handle duplicate ciks in market_cap_df
 market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
 
 # Create the fundamentals.csv file with headers
-with open('fundamentals.csv', 'w') as f:
+with open('sec_data/fundamentals.csv', 'w') as f:
     header_columns = ['cik'] + list(result_df.columns)
     f.write(','.join(header_columns) + '\n')
 
@@ -192,7 +193,7 @@ for batch_num in range(batch_count):
         time.sleep(.1)
 
     # Write the batch to the CSV file
-    batch_df.to_csv('fundamentals.csv', mode='a', header=False)
+    batch_df.to_csv('sec_data/fundamentals.csv', mode='a', header=False)
 
     # Free up memory
     del batch_df
