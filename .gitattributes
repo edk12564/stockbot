@@ -1,4 +1,4 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
 CIK0001140215.json filter=lfs diff=lfs merge=lfs -text
-fundamentals_column_to_calculation.json filter=lfs diff=lfs merge=lfs -text
-sec_edgar_key_to_column_names.json filter=lfs diff=lfs merge=lfs -text
+fundamentals_derivative_mapping.json filter=lfs diff=lfs merge=lfs -text
+edgar_column_mappings.json filter=lfs diff=lfs merge=lfs -text
