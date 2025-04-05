@@ -12,3 +12,4 @@ ollama/
 .venv
 rust_impl
 .idea/
+*.txt
