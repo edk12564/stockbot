@@ -24,13 +24,12 @@ class SECDataAnalyzer:
             return
 
         # Group files by metric
+        # TODO:
         for file in csv_files:
             metric_name = os.path.basename(file).split('_')[0]
             try:
                 df = pd.read_csv(file)
                 # Convert date columns to datetime
-                df['end_date'] = pd.to_datetime(df['end_date'])
-                df['filed_date'] = pd.to_datetime(df['filed_date'])
                 self.metric_data[metric_name] = df
                 print(f"Loaded {metric_name} data with {len(df)} records")
             except Exception as e:
