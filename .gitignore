@@ -13,3 +13,4 @@ ollama/
 rust_impl
 .idea/
 *.txt
+sec_data/*.json
