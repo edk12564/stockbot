@@ -20,29 +20,10 @@ def log(f):
 def _load_prompt_template() -> str:
     """Load the prompt template from improved_prompt.md or fallback to company-info.md"""
     # First try loading from improved_prompt.md
-    try:
-        prompt_path = os.path.join(os.path.dirname(__file__), "improved_prompt.md")
-        with open(prompt_path, "r") as f:
-            template = f.read()
-            print("Loaded improved prompt template from improved_prompt.md")
-            return template
-    except Exception as e:
-        print(f"Error loading improved prompt template: {e}")
+    return """{CONTEXT}
 
-    # Fall back to company-info.md
-    try:
-        with open("company-info.md", "r") as f:
-            template = f.read()
-            print("Loaded original prompt template from company-info.md")
-            return template
-    except Exception as e:
-        print(f"Error loading original prompt template: {e}")
-        print("Using default template as fallback")
-
-        # Default template as last resort
-        return """{CONTEXT}
-
-Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. I follow Warren Buffett's value investing philosophy of buying great companies at reasonable prices.
+Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. Reference numbers from the financial data provided as well as context from 10K, and link back to the reference when making claims.
+I follow Warren Buffett's value investing philosophy of buying great companies at reasonable prices.
 
 Please evaluate {TICKER_NAME} against these key criteria:
 1. **Financial Health**:
@@ -50,6 +31,7 @@ Please evaluate {TICKER_NAME} against these key criteria:
 - Evaluate debt levels and service capacity
 - Assess working capital management (current assets vs liabilities)
 - Review operating cash flow trends
+- Review cash flows and return on assets 
 
 2. **Growth and Efficiency**:
 - Analyze revenue growth trends
@@ -68,15 +50,6 @@ Please evaluate {TICKER_NAME} against these key criteria:
 - Historical valuation trends
 - Comparison with industry peers
 - Margin of safety assessment
-
-Include the following sections in your report:
-1. **Executive Summary**: Key findings and investment thesis
-2. **Company Overview**: Business model and competitive position
-3. **Financial Analysis**: Detailed analysis of historical financial data
-4. **Growth and Efficiency**: Analysis of growth metrics and operational efficiency
-5. **Risk Assessment**: Key risks and mitigation strategies
-6. **Valuation Analysis**: Current valuation and historical context
-7. **Investment Recommendation**: Clear buy/hold/sell with confidence level
 
 Format the report in markdown and use only information from the provided context and verifiable facts about {TICKER_NAME}.
 """
@@ -174,7 +147,7 @@ class InvestmentReportGenerator:
                 metadata = article["metadata"]
                 context += f"## From Page {i}: {metadata['page']}\n"
                 context += f"{article['content']}\n\n"
-                context += "---\n\n"
+                context += "---\n"
 
         return context
 
