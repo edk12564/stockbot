@@ -14,13 +14,13 @@ Issues:
 """
 
 def high_priority_screen(dataframe, column, lower, upper):
-    result = dataframe[dataframe[f"{column}_last"] >= lower]
-    result2 = result[result[f"{column}_last"] <= upper]
+    result = dataframe[dataframe[f"{column}_last_year"] >= lower]
+    result2 = result[result[f"{column}_last_year"] <= upper]
     return result2
 
 def low_priority_screen(dataframe, column, lower, upper):
-    result = dataframe[dataframe[f"{column}_last"] >= lower]
-    result2 = result[result[f"{column}_last"] <= upper]
+    result = dataframe[dataframe[f"{column}_last_year"] >= lower]
+    result2 = result[result[f"{column}_last_year"] <= upper]
     return result2
 
     # nan_results = fundamentals[fundamentals[f"{column}_last"].isnull()]
@@ -28,16 +28,16 @@ def low_priority_screen(dataframe, column, lower, upper):
 
 fundamentals = pd.read_csv("sec_data/fundamentals.csv")
 
-columns_to_process = [
-    "operating_cash_flow_over_total_assets",
-    "market_cap_over_operating_cash_flow",
-    "net_cash_for_investments_over_operating_cash_flow",
-    "debt_service_over_operating_cash_flow",
-    "market_cap_to_sales"
-]
+columns_to_process = {
+    "operating_cash_flow_over_total_assets_last_10years": "operating_cash_flow_over_total_assets_last_year",
+    "market_cap_over_operating_cash_flow_last_10years": "market_cap_over_operating_cash_flow_last_year",
+    "net_cash_for_investments_over_operating_cash_flow_last_10years": "net_cash_for_investments_over_operating_cash_flow_last_year",
+    "debt_service_over_operating_cash_flow_last_10years": "debt_service_over_operating_cash_flow_last_year",
+    "market_cap_to_sales_last_10years": "market_cap_to_sales_last_year"
+}
 
 for column in columns_to_process:
-    new_column = f"{column}_last"
+    new_column = columns_to_process[column]
 
     def extract_last(value_str):
         try:

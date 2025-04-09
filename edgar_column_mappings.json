@@ -1,18 +1,3 @@
-{
-  "us-gaap": {
-    "USD": {
-      "AssetsCurrent": "current_assets",
-      "NetCashProvidedByUsedInInvestingActivities": "net_cash_for_investments",
-      "Assets": "assets",
-      "InterestExpense": "debt_service",
-      "CostOfGoodsAndServicesSold": "sales",
-      "NetCashProvidedByUsedInOperatingActivities": "operating_cash_flow",
-      "NetCashProvidedByUsedInFinancingActivities": "net_cash_for_financing",
-      "Liabilities": "liabilities"
-    },
-    "shares": {
-      "CommonStockSharesOutstanding": "shares_outstanding"
-    }
-  }
-}
-
+version https://git-lfs.github.com/spec/v1
+oid sha256:968fc8de1d5d5a806e4a8ab9c266d4fd80e106afd2b34c908526e1c4d585e2f5
+size 650

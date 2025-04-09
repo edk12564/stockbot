@@ -124,12 +124,12 @@ edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
 cik_df = pd.read_csv('sec_data/ciks.csv')
 
 # make the result dataframe to build out
-result_columns = ["cik", "ticker", "operating_cash_flow", "free_cash_flow",
-                  "net_cash_for_investments_over_operating_cash_flow", "debt_service_over_operating_cash_flow",
-                  "current_assets", "total_debt", "operating_cash_flow_over_total_assets",
-                  "market_cap_to_sales", "assets",
-                  "net_cash_for_investments", "debt_service", "net_cash_for_financing",
-                  "liabilities", "sales", "shares_outstanding", "market_cap_over_operating_cash_flow", "market_cap"]
+result_columns = ["cik", "ticker", "operating_cash_flow_last_10years", "free_cash_flow_last_10years",
+                  "net_cash_for_investments_over_operating_cash_flow_last_10years", "debt_service_over_operating_cash_flow_last_10years",
+                  "current_assets_last_10years", "total_debt_last_10years", "operating_cash_flow_over_total_assets_last_10years",
+                  "market_cap_to_sales_last_10years", "assets_last_10years",
+                  "net_cash_for_investments_last_10years", "debt_service_last_10years", "net_cash_for_financing_last_10years",
+                  "liabilities_last_10years", "sales_last_10years", "shares_outstanding", "market_cap_over_operating_cash_flow_last_10years", "market_cap"]
 result_df = pd.DataFrame(columns=result_columns)
 result_df['cik'] = cik_df.iloc[:, 0].values
 result_df.set_index('cik', inplace=True)
