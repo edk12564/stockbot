@@ -14,3 +14,9 @@ rust_impl
 .idea/
 *.txt
 sec_data/*.json
+sec_data/companyfacts.zip
+sec_data/companyfacts.zip.part
+run.log
+sec_data/run.log
+sec_data/companyfacts_cache.csv
+sec_data/companyfacts_cache.csv.part
