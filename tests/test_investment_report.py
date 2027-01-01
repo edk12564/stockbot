@@ -22,6 +22,7 @@ class FakeOllama:
         self.prompts = []
         self.options = []
         self.summary_prompts = []
+        self.requests = []
         FakeOllama.instances.append(self)
 
     def generate(self, model, prompt, stream=False, **kwargs):
@@ -30,6 +31,7 @@ class FakeOllama:
             raise ConnectionError("ollama is down")
         if prompt == "Test":
             return {"response": "ok"}
+        self.requests.append(kwargs)
         if "email summary of" in prompt:
             if FakeOllama.fail_summary:
                 raise ConnectionError("no summary")
@@ -86,6 +88,7 @@ def workdir(tmp_path, monkeypatch):
     monkeypatch.delenv("REPORT_MAX_TICKERS", raising=False)
     monkeypatch.delenv("OLLAMA_HOST", raising=False)
     monkeypatch.delenv("OLLAMA_NUM_CTX", raising=False)
+    monkeypatch.delenv("OLLAMA_THINK", raising=False)
     FakeOllama.instances = []
     FakeOllama.fail_generate = False
     FakeOllama.empty_for = None
@@ -415,3 +418,37 @@ def test_report_prompt_asks_for_simplified_technical_english_and_for_events():
     assert "Simplified Technical English" in prompt
     assert "20 words or fewer" in prompt
     assert "## Important events" in prompt
+
+
+def requests():
+    """Gives the extra arguments of each model request of the run."""
+    return [request for client in FakeOllama.instances for request in client.requests]
+
+
+def test_requests_leave_the_reasoning_setting_to_the_model_by_default(workdir):
+    write_screen(workdir, ["AAA"])
+
+    investment_report.main()
+
+    assert len(requests()) == 2
+    assert all("think" not in request for request in requests())
+
+
+@pytest.mark.parametrize("value, expected", [("false", False), ("true", True), ("OFF", False), ("on", True)])
+def test_think_variable_sets_the_reasoning_of_the_report_and_the_summary(workdir, monkeypatch, value, expected):
+    write_screen(workdir, ["AAA"])
+    monkeypatch.setenv("OLLAMA_THINK", value)
+
+    investment_report.main()
+
+    assert [request["think"] for request in requests()] == [expected, expected]
+
+
+def test_invalid_think_variable_exits_non_zero(workdir, monkeypatch):
+    write_screen(workdir, ["AAA"])
+    monkeypatch.setenv("OLLAMA_THINK", "maybe")
+
+    with pytest.raises(SystemExit) as exit_info:
+        investment_report.main()
+
+    assert exit_info.value.code not in (0, None)

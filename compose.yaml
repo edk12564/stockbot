@@ -41,6 +41,7 @@ services:
     environment:
       OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:12b}
+      OLLAMA_THINK: ${OLLAMA_THINK:-}
       RUN_LOG: sec_data/run.log
     volumes:
       - ./sec_data:/stockbot/sec_data

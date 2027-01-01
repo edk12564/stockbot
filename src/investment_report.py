@@ -164,6 +164,7 @@ class InvestmentReportGenerator:
         self.prompt_template = _load_prompt_template()
 
         self.num_ctx = read_num_ctx()
+        self.think_arguments = read_think_arguments()
         self.max_prompt_chars = (self.num_ctx - ANSWER_TOKENS) * CHARS_PER_TOKEN
 
     @staticmethod
@@ -274,7 +275,8 @@ class InvestmentReportGenerator:
             model=self.model,
             prompt=prompt,
             stream=False,
-            options={"num_ctx": self.num_ctx}
+            options={"num_ctx": self.num_ctx},
+            **self.think_arguments
         )
         report = response['response']
         if not report or not report.strip():
@@ -290,7 +292,8 @@ class InvestmentReportGenerator:
             model=self.model,
             prompt=prompt,
             stream=False,
-            options={"num_ctx": self.num_ctx}
+            options={"num_ctx": self.num_ctx},
+            **self.think_arguments
         )
         return limit_words((response['response'] or "").strip(), SUMMARY_WORD_LIMIT)
 
@@ -313,6 +316,18 @@ def read_num_ctx():
     if not value.isdigit() or int(value) <= ANSWER_TOKENS:
         raise SystemExit(f"OLLAMA_NUM_CTX must be an integer larger than {ANSWER_TOKENS} or empty.")
     return int(value)
+
+
+def read_think_arguments():
+    """Read the reasoning setting of the model from the environment. Empty leaves the model default."""
+    value = os.getenv("OLLAMA_THINK", "").strip().lower()
+    if not value:
+        return {}
+    if value in ("true", "on", "1"):
+        return {"think": True}
+    if value in ("false", "off", "0"):
+        return {"think": False}
+    raise SystemExit("OLLAMA_THINK must be true, false, or empty.")
 
 
 def read_max_tickers():
