@@ -74,11 +74,11 @@ def main():
 
         fundamentals[new_column] = fundamentals[column].apply(extract_last)
 
-    result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", 0.1, float('inf'))
-    result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow", 0, 30)
-    result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", -.2, float('inf'))
-    result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", 0, .5)
-    result_5 = low_priority_screen(result_4, "market_cap_to_sales", 0, 20)
+    result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", 0.15, float('inf'))
+    result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow", 0, 10)
+    result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", -.3, 0)
+    result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", 0, .1)
+    result_5 = low_priority_screen(result_4, "market_cap_to_sales", 0, 10)
 
     result_5.to_csv('sec_data/screen_results.csv', index=False)
 

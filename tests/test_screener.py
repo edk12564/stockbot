@@ -1,4 +1,4 @@
-"""Tests for step 4: the screen of the fundamentals file."""
+"""Tests for the screen step: the screen of the fundamentals file."""
 import pandas as pd
 import pytest
 
@@ -123,3 +123,21 @@ def test_removes_the_per_ticker_files_of_the_previous_run(workdir):
     screener.main()
 
     assert per_ticker_names(workdir) == ["AAA.csv", "notes.md"]
+
+
+def test_each_limit_of_the_screen(workdir):
+    at_limit = ["[0.15]", "[10]", "[-0.3]", "[0.1]", "[10]"]
+    outside = {"LOWA": (0, "[0.149]"), "HIGHB": (1, "[10.1]"), "LOWC": (2, "[-0.31]"), "HIGHC": (2, "[0.01]"),
+               "HIGHD": (3, "[0.11]"), "HIGHE": (4, "[10.1]")}
+    rows = [(1, "EDGE", at_limit), (2, "ZERO", ["[0.15]", "[10]", "[0.0]", "[0.1]", "[10]"])]
+    for number, (ticker, (index, cell)) in enumerate(outside.items(), start=3):
+        ratios = list(at_limit)
+        ratios[index] = cell
+        rows.append((number, ticker, ratios))
+    write_fundamentals(workdir, rows)
+
+    screener.main()
+
+    result = pd.read_csv(workdir / "sec_data" / "screen_results.csv")
+    assert result["ticker"].tolist() == ["EDGE", "ZERO"]
+
