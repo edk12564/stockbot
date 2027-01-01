@@ -1,4 +1,4 @@
-"""Step 5 of the pipeline: download the latest 10-K of each screened company.
+"""Pipeline step. Downloads the latest 10-K of each screened company.
 
 Reads sec_data/screen_results.csv. Writes sec_data/10K/ and the ChromaDB collection `10K-latest`.
 """

@@ -1,4 +1,4 @@
-"""Tests for step 1: the download of the SEC ticker list."""
+"""Tests for the company list step: the download of the SEC ticker list."""
 import pandas as pd
 import pytest
 

@@ -1,4 +1,4 @@
-"""Pipeline step 1. Gets the list of US companies from the SEC.
+"""Pipeline step. Gets the list of US companies from the SEC.
 
 Writes one row for each ticker to sec_data/ciks.csv.
 """

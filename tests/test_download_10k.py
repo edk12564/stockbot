@@ -1,4 +1,4 @@
-"""Tests for step 5: the 10-K download and the load into the vector database."""
+"""Tests for the 10-K step: the 10-K download and the load into the vector database."""
 import json
 
 import chromadb

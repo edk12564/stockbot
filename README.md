@@ -65,14 +65,16 @@ The container runs `src/run_pipeline.py`. That script runs the steps in this ord
 | Step | Script | Output |
 |---|---|---|
 | 1 | `src/get_ciks.py` | `sec_data/ciks.csv` |
-| 2 | `src/get_market_cap.py` | `sec_data/market_cap_data.csv` |
-| ingest | `ingest` (Go tool, compiled in the image) | `sec_data/companyfacts.zip` and `sec_data/companyfacts_cache.csv` |
-| 3 | `src/get_fundamentals.py` | `sec_data/fundamentals.csv` |
-| 4 | `src/screener.py` | `sec_data/screen_results.csv` and `sec_data/screened_company_fundamentals/` |
-| 5 | `src/download_10k.py` | `sec_data/10K/` and the `10K-latest` collection in `chroma_db/` |
-| 6 | `src/investment_report.py` | `sec_data/screened_company_investment_reports/` |
+| 2 | `ingest` (Go tool, compiled in the image) | `sec_data/companyfacts.zip` and `sec_data/companyfacts_cache.csv` |
+| 3 | `src/get_fundamentals.py` | `sec_data/fundamentals.csv`, with no market cap ratios yet |
+| 4 | `src/screener.py --prescreen` | `sec_data/prescreen_tickers.csv` |
+| 5 | `src/get_market_cap.py --tickers sec_data/prescreen_tickers.csv` | `sec_data/market_cap_data.csv` |
+| 6 | `src/get_fundamentals.py` | `sec_data/fundamentals.csv`, with the market cap ratios |
+| 7 | `src/screener.py` | `sec_data/screen_results.csv` and `sec_data/screened_company_fundamentals/` |
+| 8 | `src/download_10k.py` | `sec_data/10K/` and the `10K-latest` collection in `chroma_db/` |
+| 9 | `src/investment_report.py` | `sec_data/screened_company_investment_reports/` and `sec_data/screened_company_email_summaries/` |
 
-Step 2 takes about 2.7 hours across roughly 10,000 tickers, because the Finnhub free tier is rate limited. The ingest tool downloads the SEC bulk file `companyfacts.zip` with one request. Step 3 reads the cache file and sends no request to the SEC.
+The Finnhub free tier is rate limited, so a market cap request for all of the roughly 10,000 tickers takes about 2.7 hours. Step 4 keeps only the tickers that pass the tests that need no market cap, about 120 tickers, and step 5 sends a request for those only. The ingest tool downloads the SEC bulk file `companyfacts.zip` with one request. The fundamentals step reads the cache file and sends no request to the SEC.
 
 The image holds no `.env` and no data. Compose reads `.env` at run time and mounts `sec_data/` and `chroma_db/`. The run log is `sec_data/run.log`.
 
@@ -86,17 +88,17 @@ The screener uses the most recent value of each ratio. A company with a missing 
 
 | Ratio | Passes when |
 |---|---|
-| Operating cash flow / total assets | at least 0.1 |
-| Market cap / operating cash flow | between 0 and 30 |
-| Net cash for investments / operating cash flow | at least -0.2 |
-| Interest expense / operating cash flow | between 0 and 0.5 |
-| Market cap / sales | between 0 and 20 |
+| Operating cash flow / total assets | at least 0.15 |
+| Market cap / operating cash flow | between 0 and 10 |
+| Net cash for investments / operating cash flow | between -0.3 and 0 |
+| Interest expense / operating cash flow | between 0 and 0.1 |
+| Market cap / sales | between 0 and 10 |
 
 The thresholds are in `src/screener.py`. The XBRL tags behind each column are in `edgar_column_mappings.json`, and the ratio definitions are in `fundamentals_derivative_mapping.json`.
 
 ## Cloud
 
-`deploy/gce_setup.py` sets up a weekly run on one Google Compute Engine machine. The default mode is a dry run that only prints the `gcloud` commands. See `deploy/README.md`.
+`deploy/gce_setup.py` sets up a monthly run on one Google Compute Engine machine. The default mode is a dry run that only prints the `gcloud` commands. See `deploy/README.md`.
 
 ## News search
 
