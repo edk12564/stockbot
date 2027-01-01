@@ -3,3 +3,9 @@ chroma_db
 .gitignore
 .gitattributes
 .git
+.env
+
+sec_data
+run.log
+error.txt
+CIK*.json

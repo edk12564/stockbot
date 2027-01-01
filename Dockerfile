@@ -1,12 +1,22 @@
-FROM ghcr.io/astral-sh/uv:python3.10-bookworm
+# Builds the stockbot image: the Go ingest tool and the Python pipeline.
+# The container runs all pipeline steps in order, then sends one email.
+# Run the full pipeline with:
+#   docker compose run --rm --build --name stockbot pipeline
+FROM golang:1.27-bookworm AS build
+WORKDIR /src/ingest
+COPY ingest/ ./
+RUN CGO_ENABLED=0 go build -o /out/ingest .
 
-## Set working directory
+FROM ghcr.io/astral-sh/uv:python3.10-bookworm
 WORKDIR /stockbot
 
-## Copy your project files
-COPY . .
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
 
-# If you have a pyproject.toml instead
-RUN uv sync
+COPY --from=build /out/ingest /usr/local/bin/ingest
+COPY edgar_column_mappings.json fundamentals_derivative_mapping.json ./
+COPY src/ ./src/
 
-CMD echo "hello world!" && uv run src/get_ciks.py && uv run src/get_market_cap.py && uv run src/get_fundamentals.py && uv run src/screener.py && uv run src/investment_report.py
+ENV UV_NO_SYNC=1 \
+    PYTHONUNBUFFERED=1
+CMD ["uv", "run", "src/run_pipeline.py"]

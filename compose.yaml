@@ -1,0 +1,48 @@
+# Starts the stockbot services: the Ollama server, the model download, and the pipeline.
+# Run the full pipeline with:
+#   docker compose run --rm --build --name stockbot pipeline
+name: stockbot
+
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s
+
+  model:
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-gemma4:12b}"]
+    restart: "no"
+
+  pipeline:
+    build: .
+    image: stockbot
+    depends_on:
+      ollama:
+        condition: service_healthy
+      model:
+        condition: service_completed_successfully
+    env_file: .env
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:12b}
+      RUN_LOG: sec_data/run.log
+    volumes:
+      - ./sec_data:/stockbot/sec_data
+      - ./chroma_db:/stockbot/chroma_db
+      - chroma_cache:/root/.cache/chroma
+
+volumes:
+  ollama_models: {}
+  chroma_cache: {}
