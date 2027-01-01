@@ -1,4 +1,10 @@
+"""Step 6 of the pipeline: write an investment report for each screened company.
+
+Reads the screen results, the company fundamentals, and the 10-K pages in ChromaDB.
+Writes one Markdown report for each ticker with the Ollama model.
+"""
 import os
+import re
 import sys
 import traceback
 
@@ -12,14 +18,14 @@ from datetime import datetime
 
 
 def log(f):
+    """Print a notice when a function gets this decorator."""
     print("###################calling a function")
     return f
 
 
 @log
 def _load_prompt_template() -> str:
-    """Load the prompt template from improved_prompt.md or fallback to company-info.md"""
-    # First try loading from improved_prompt.md
+    """Return the prompt template for the report."""
     return """{CONTEXT}
 
 Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. Reference numbers from the financial data provided as well as context from 10K, and link back to the reference when making claims.
@@ -56,11 +62,12 @@ Format the report in markdown and use only information from the provided context
 
 
 class InvestmentReportGenerator:
+    """Write an investment report for a ticker from its fundamentals and its 10-K."""
+
     def __init__(self, persist_directory: str = "chroma_db"):
-        """Initialize the generator with ChromaDB connection"""
+        """Connect to the vector database and to the report model."""
         self.persist_directory = persist_directory
 
-        # Connect to vector database
         try:
             self.client = chromadb.PersistentClient(path=persist_directory)
             self.collection = self.client.get_collection("10K-latest")
@@ -70,27 +77,31 @@ class InvestmentReportGenerator:
             print("Make sure you've run download_10k.py to collect articles first")
             sys.exit(1)
 
-        # Check if Ollama is running and DeepSeek is available
+        self.ollama_client = ollama.Client(host=os.getenv("OLLAMA_HOST") or None)
+
+        self.model = os.getenv("OLLAMA_MODEL") or DEFAULT_MODEL
+
         try:
-            # Try to generate a simple response to verify model availability
-            response = ollama.generate(
-                model="deepseek-r1:7b",
+            response = self.ollama_client.generate(
+                model=self.model,
                 prompt="Test",
                 stream=False
             )
-            print("DeepSeek model is available")
+            print(f"Model {self.model} is available")
         except Exception as e:
             print(f"Error connecting to Ollama: {e}")
             print(
-                "Make sure Ollama is running (ollama serve) and deepseek-r1:1.5b is installed")
+                f"Make sure Ollama is running (ollama serve) and {self.model} is installed")
             sys.exit(1)
 
-        # Load the improved prompt template
         self.prompt_template = _load_prompt_template()
+
+        self.num_ctx = read_num_ctx()
+        self.max_prompt_chars = (self.num_ctx - ANSWER_TOKENS) * CHARS_PER_TOKEN
 
     @staticmethod
     def format_financial_context(ticker: str) -> str:
-        """Format financial data into a context string"""
+        """Return the saved fundamentals of one company as text."""
         with open(f"sec_data/screened_company_fundamentals/{ticker}.csv", "r") as file:
             company_data = file.read()
 
@@ -106,7 +117,7 @@ class InvestmentReportGenerator:
 
     def get_vecdb_context_for_ticker(self, ticker: str, max_articles: int = 3) -> List[
         Dict[str, Any]]:
-        """Retrieve articles related to the ticker from ChromaDB"""
+        """Find the 10-K pages of one company that matter most for the report."""
         queries = ["Sales", "Business background", "Lawsuits", "Competition", "Pension",
                    "Risks",
                    "Debt structure", "Competitive Position", "Growth and Efficiency",
@@ -117,30 +128,31 @@ class InvestmentReportGenerator:
             where={"ticker": ticker}
         )
 
-        articles = []
+        best_by_id = {}
         if results["ids"]:
-            for i in range(len(queries)):
+            for i in range(len(results["ids"])):
                 for j in range(len(results["ids"][i])):
-                    articles.append({
+                    article = {
                         "id": results["ids"][i][j],
                         "content": results["documents"][i][j],
                         "metadata": results["metadatas"][i][j],
                         "relevance": 1 - results["distances"][i][j]
-                    })
+                    }
+                    known = best_by_id.get(article["id"])
+                    if known is None or article["relevance"] > known["relevance"]:
+                        best_by_id[article["id"]] = article
+        articles = list(best_by_id.values())
 
-        # Sort by relevance
         articles.sort(key=lambda x: x["relevance"], reverse=True)
         return articles[:20]
 
     def format_context(self, ticker: str, articles: List[Dict[str, Any]]) -> str:
-        """Format articles and financial data into a context string"""
+        """Join the fundamentals and the 10-K pages into one context text."""
         context = "# Investment Analysis Context\n\n"
 
-        # Add financial data context
         financial_context = self.format_financial_context(ticker)
         context += financial_context + "\n"
 
-        # Add news articles context
         if articles:
             context += "# Relevant information from 10K\n\n"
             for i, article in enumerate(articles, 1):
@@ -152,66 +164,131 @@ class InvestmentReportGenerator:
         return context
 
     def prepare_prompt(self, ticker: str, context: str) -> str:
-        """Prepare the full prompt by replacing placeholders"""
+        """Fill the prompt template with the context and the ticker."""
         prompt = self.prompt_template.replace("{CONTEXT}", context)
         prompt = prompt.replace("{TICKER_NAME}", ticker)
         return prompt
 
+    def fit_articles(self, ticker: str, articles: List[Dict[str, Any]]) -> List[
+        Dict[str, Any]]:
+        """Keep the most relevant 10-K pages that fit in the context size of the model."""
+        kept = []
+        for article in articles:
+            prompt = self.prepare_prompt(ticker, self.format_context(ticker, kept + [article]))
+            if len(prompt) <= self.max_prompt_chars:
+                kept.append(article)
+        print(f"Dropped {len(articles) - len(kept)} of {len(articles)} chunks "
+              f"to fit num_ctx={self.num_ctx}")
+        return kept
+
     def generate_report(self, ticker: str) -> str:
-        """Generate investment report for the specified ticker"""
+        """Write the investment report for one ticker with the model."""
         print(f"Generating investment report for {ticker}...")
 
-        # Retrieve articles
         print(f"Retrieving articles about {ticker} from database...")
         articles = self.get_vecdb_context_for_ticker(ticker)
         print(f"Found {len(articles)} relevant articles")
+        if not articles:
+            raise RuntimeError("0 chunks of the 10-K in ChromaDB")
 
-        # Format context and prepare prompt
+        articles = self.fit_articles(ticker, articles)
+        if not articles:
+            raise RuntimeError(f"no 10-K chunk fits in num_ctx={self.num_ctx}")
+
         context = self.format_context(ticker, articles)
         prompt = self.prepare_prompt(ticker, context)
 
         print(prompt)
-        print("Sending query to DeepSeek. This may take a moment...")
-        try:
-            # Generate report using DeepSeek
-            response = ollama.generate(
-                model="deepseek-r1:7b",
-                prompt=prompt,
-                stream=False
-            )
-            return response['response']
-        except Exception as e:
-            print(f"Error generating report: {e}")
-            return f"## Error\nFailed to generate report: {e}"
+        print(f"Sending query to {self.model}. This may take a moment...")
+        response = self.ollama_client.generate(
+            model=self.model,
+            prompt=prompt,
+            stream=False,
+            options={"num_ctx": self.num_ctx}
+        )
+        report = response['response']
+        if not report or not report.strip():
+            raise RuntimeError("the model response is empty")
+        return report
+
+
+DEFAULT_MODEL = "gemma4:12b"
+SCREEN_RESULTS_PATH = "sec_data/screen_results.csv"
+REPORTS_DIR = "sec_data/screened_company_investment_reports"
+DEFAULT_NUM_CTX = 16384
+CHARS_PER_TOKEN = 4
+ANSWER_TOKENS = 2000
+SAFE_TICKER = re.compile(r"[A-Za-z0-9.\-]+")
+
+
+def read_num_ctx():
+    """Read the context size of the model from the environment."""
+    value = os.getenv("OLLAMA_NUM_CTX", "").strip()
+    if not value:
+        return DEFAULT_NUM_CTX
+    if not value.isdigit() or int(value) <= ANSWER_TOKENS:
+        raise SystemExit(f"OLLAMA_NUM_CTX must be an integer larger than {ANSWER_TOKENS} or empty.")
+    return int(value)
+
+
+def read_max_tickers():
+    """Read the limit on the number of reports from the environment."""
+    value = os.getenv("REPORT_MAX_TICKERS", "").strip()
+    if not value:
+        return None
+    if not value.isdigit() or int(value) < 1:
+        raise SystemExit("REPORT_MAX_TICKERS must be a positive integer or empty.")
+    return int(value)
+
+
+def log_ticker_error(ticker, error):
+    """Add one error line for a ticker to the error log."""
+    with open("error.txt", "a") as file:
+        file.write(f"investment_report: {error}, {ticker}\n")
 
 
 def main():
-    screen_df = pd.read_csv("sec_data/screen_results.csv")
-    for idx in screen_df.index[:1]:
-        row_df = screen_df.loc[[idx]]
-        ticker = row_df["ticker"].iloc[0]
-        # parser = argparse.ArgumentParser(description='Generate investment reports using DeepSeek')
-        # parser.add_argument('ticker', type=str, help='Stock ticker symbol (e.g., AAPL, MSFT)')
-        # args = parser.parse_args()
+    """Write a report file for each screened ticker."""
+    if not os.path.exists(SCREEN_RESULTS_PATH):
+        raise SystemExit(f"{SCREEN_RESULTS_PATH} does not exist. Run src/screener.py first.")
+    max_tickers = read_max_tickers()
+    tickers = pd.read_csv(SCREEN_RESULTS_PATH, usecols=["ticker"], dtype={"ticker": str},
+                          keep_default_na=False)["ticker"].tolist()[:max_tickers]
 
-        print("Enhanced Investment Report Generator")
-        print("=" * 40)
+    print("Enhanced Investment Report Generator")
+    print("=" * 40)
 
-        # ticker = args.ticker.strip().upper()
-        generator = InvestmentReportGenerator()
+    if not tickers:
+        print("The screen result has 0 rows. No report to write.")
+        return
+
+    generator = InvestmentReportGenerator()
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+
+    written = 0
+    for ticker in tickers:
+        if not SAFE_TICKER.fullmatch(ticker):
+            print(f"Skipped ticker {ticker!r}: it is not safe for a file path")
+            log_ticker_error(ticker, "ticker is not safe for a file path")
+            continue
         try:
             report = generator.generate_report(ticker)
         except Exception as e:
             traceback.print_exc()
+            log_ticker_error(ticker, e)
             continue
 
-        # Save report to file
-        filename = f"sec_data/screened_company_investment_reports/{ticker}_investment_report.md"
+        filename = f"{REPORTS_DIR}/{ticker}_investment_report.md"
         with open(filename, "w") as f:
             f.write(report)
+        written += 1
 
         print(f"\nReport generated and saved to {filename}")
         print(f"\nPreview:\n{report[:500]}...\n")
+
+    print(f"Wrote {written} of {len(tickers)} reports")
+    if written == 0:
+        raise SystemExit("No report was written for any ticker. See error.txt.")
 
 
 if __name__ == "__main__":
