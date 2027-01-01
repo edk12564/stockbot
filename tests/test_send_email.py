@@ -34,6 +34,7 @@ def success(tmp_path, **overrides):
         screen_path=tmp_path / "screen_results.csv",
         reports_dir=tmp_path / "reports",
         summary_path=tmp_path / "ingest_summary.json",
+        summaries_dir=tmp_path / "summaries",
         report_format="md",
     )
     args.update(overrides)
@@ -42,7 +43,7 @@ def success(tmp_path, **overrides):
 
 def body_of(message):
     """Get the text body of an email."""
-    return message.get_body().get_content()
+    return message.get_body(("plain",)).get_content()
 
 
 def attachments_of(message):
@@ -360,7 +361,7 @@ def test_login_refusal_is_reported_with_its_code_and_is_not_retried(capsys):
             raise smtplib.SMTPAuthenticationError(535, b"Username and Password not accepted")
 
     ok = send_email.send_with_retry(
-        send_email.new_message("a@example.com", "b@example.com", "s", "b"),
+        send_email.new_message("a@example.com", "b@example.com", "s", "b", "<p>b</p>"),
         "smtp.example.com", 587, "a@example.com", "secret-pw",
         smtp_class=RefusingSMTP, sleep=sleeps.append,
     )
@@ -552,3 +553,81 @@ def test_size_limit_is_18_mb_and_the_default_place_is_the_reports_folder():
 
     assert send_email.MAX_ATTACHMENT_BYTES == 18 * 1024 * 1024
     assert send_email.REPORTS_DIR == "sec_data/screened_company_investment_reports"
+
+
+def html_of(message):
+    """Get the HTML body of an email."""
+    return message.get_body(("html",)).get_content()
+
+
+def test_success_email_has_an_html_body_with_the_matches_and_no_run_facts(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [[1, "AAA", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"]])
+    (tmp_path / "ingest_summary.json").write_text('{"missing_ciks": 966}')
+    html = html_of(success(tmp_path, run_seconds=185))
+    assert "1 company passed the screen." in html
+    assert ">AAA</a>" in html and ">12.5<" in html and ">25%<" in html
+    assert "3 min 5 s" not in html
+    assert "966" not in html
+    assert "3 min 5 s" in body_of(success(tmp_path, run_seconds=185))
+
+
+def test_success_email_keeps_the_plain_body_and_the_attachments_with_html(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [[1, "AAA", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"]])
+    message = success(tmp_path)
+    assert "AAA: OCF/assets 0.25" in body_of(message)
+    assert set(attachments_of(message)) == {"screen_results.csv"}
+
+
+def test_failure_email_has_an_html_body_with_the_log_tail(tmp_path):
+    log = tmp_path / "run.log"
+    log.write_text("first\nboom <bad>\n")
+    html = html_of(build_failure_message("from@example.com", "to@example.com", TODAY, log_path=log))
+    assert "The run failed." in html
+    assert "boom &lt;bad&gt;" in html
+
+
+def test_matches_are_ordered_by_cash_return_on_assets_with_the_highest_first(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [
+        [1, "LOW", "[0.16]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"],
+        [2, "NONE", "[None]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"],
+        [3, "HIGH", "[0.40]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"],
+        [4, "MID", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"],
+    ])
+    message = success(tmp_path)
+    html = html_of(message)
+    body = body_of(message)
+    order = ["HIGH", "MID", "LOW", "NONE"]
+    assert sorted(order, key=lambda ticker: html.index(f">{ticker}</a>")) == order
+    assert sorted(order, key=lambda ticker: body.index(f"{ticker}: ")) == order
+
+
+def write_summary(tmp_path, ticker, text):
+    """Write the email summary file of one company."""
+    (tmp_path / "summaries").mkdir(exist_ok=True)
+    path = tmp_path / "summaries" / f"{ticker}.md"
+    path.write_text(text)
+    return path
+
+
+def test_email_summary_of_a_company_is_in_both_bodies_and_is_not_attached(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [[1, "AAA", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"]])
+    write_summary(tmp_path, "AAA", "<think>plan</think>Case: The cash flow is high.\nValue trap: No.\n")
+    message = success(tmp_path)
+    assert "<b>Case.</b> The cash flow is high." in html_of(message)
+    assert "Case: The cash flow is high." in body_of(message)
+    assert "plan" not in html_of(message) and "plan" not in body_of(message)
+    assert set(attachments_of(message)) == {"screen_results.csv"}
+
+
+def test_email_summary_from_an_earlier_run_is_not_used(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [[1, "AAA", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"]])
+    path = write_summary(tmp_path, "AAA", "Case: Old text.")
+    os.utime(path, (1000, 1000))
+    assert "Old text" not in html_of(success(tmp_path, since=2000))
+
+
+def test_ticker_that_is_not_safe_for_a_path_reads_no_summary(tmp_path):
+    write_screen(tmp_path / "screen_results.csv", [[1, "../x", "[0.25]", "[12.5]", "[-0.1]", "[0.05]", "[3.2]"]])
+    (tmp_path / "x.md").write_text("Case: Outside text.")
+    (tmp_path / "summaries").mkdir()
+    assert "Outside text" not in html_of(success(tmp_path))

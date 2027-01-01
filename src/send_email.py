@@ -1,5 +1,6 @@
 """Last pipeline step. Emails the run result: the screen matches and their reports, or the end of the log.
 Reads sec_data/screen_results.csv, the investment reports, and the run log. Sends by SMTP.
+The email has a plain-text body and an HTML body from render_email.py.
 EMAIL_REPORT_FORMAT sets the report attachments: docx (default), md, or both.
 """
 import argparse
@@ -16,8 +17,12 @@ import time
 from email.message import EmailMessage
 from pathlib import Path
 
+from render_email import render_failure_html, render_success_html
+
 SCREEN_PATH = "sec_data/screen_results.csv"
 REPORTS_DIR = "sec_data/screened_company_investment_reports"
+SUMMARIES_DIR = "sec_data/screened_company_email_summaries"
+SAFE_TICKER = re.compile(r"[A-Za-z0-9.\-]+")
 SUMMARY_PATH = "sec_data/ingest_summary.json"
 DEFAULT_LOG = "run.log"
 LOG_TAIL_LINES = 50
@@ -35,19 +40,27 @@ RATIOS = [
     ("mktcap/sales", "market_cap_to_sales_last_10years"),
 ]
 
+SORT_COLUMN = RATIOS[0][1]
+
 THINK_BLOCK = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
 
 
-def last_value(cell):
-    """Return the latest value of a ratio cell as text, or 'n/a'."""
+def last_number(cell):
+    """Return the latest value of a ratio cell as a number, or None."""
     try:
         values = ast.literal_eval(re.sub(r"\b(nan|inf)\b", "None", cell or ""))
         value = values[-1]
         if value is None or math.isnan(value):
-            return "n/a"
-        return f"{value:.4g}"
+            return None
+        return float(value)
     except (ValueError, SyntaxError, TypeError, IndexError):
-        return "n/a"
+        return None
+
+
+def last_value(cell):
+    """Return the latest value of a ratio cell as text, or 'n/a'."""
+    number = last_number(cell)
+    return "n/a" if number is None else f"{number:.4g}"
 
 
 def read_screen_rows(screen_path):
@@ -64,6 +77,30 @@ def ticker_line(row):
     """Return one summary line for a company: the ticker and its screener ratios."""
     ratios = ", ".join(f"{label} {last_value(row.get(column))}" for label, column in RATIOS)
     return f"{row.get('ticker', '?')}: {ratios}"
+
+
+def cash_return_rank(row):
+    """Return a sort key that puts the highest cash return on assets first and no value last."""
+    number = last_number(row.get(SORT_COLUMN))
+    return (number is None, -(number or 0))
+
+
+def read_summary(summaries_dir, ticker, since):
+    """Return the email summary of one company from this run, or an empty text."""
+    if not SAFE_TICKER.fullmatch(ticker or ""):
+        return ""
+    path = Path(summaries_dir) / f"{ticker}.md"
+    if not path.is_file():
+        return ""
+    if since is not None and path.stat().st_mtime < since:
+        return ""
+    return strip_think(path.read_text(errors="replace")).strip()
+
+
+def match_of(row, summary=""):
+    """Return the ticker, the CIK, the latest ratios, and the summary of a company for the HTML body."""
+    values = [(column, last_number(row.get(column))) for _, column in RATIOS]
+    return row.get("ticker", "?"), row.get("cik", ""), values, summary
 
 
 def read_missing_ciks(summary_path):
@@ -88,13 +125,14 @@ def strip_think(text):
     return THINK_BLOCK.sub("", text).lstrip()
 
 
-def new_message(sender, recipient, subject, body):
-    """Return a plain-text email message."""
+def new_message(sender, recipient, subject, body, html):
+    """Return an email message with a plain-text body and an HTML body."""
     message = EmailMessage()
     message["From"] = sender
     message["To"] = recipient
     message["Subject"] = subject
     message.set_content(body)
+    message.add_alternative(html, subtype="html")
     return message
 
 
@@ -126,12 +164,14 @@ def build_success_message(
     screen_path=SCREEN_PATH,
     reports_dir=REPORTS_DIR,
     summary_path=SUMMARY_PATH,
+    summaries_dir=SUMMARIES_DIR,
     run_seconds=None,
     since=None,
     report_format="docx",
 ):
-    """Build the result email: one line per match, the run facts, and the attachments."""
-    rows = read_screen_rows(screen_path)
+    """Build the result email: the matches with their summaries, the run facts, and the attachments."""
+    rows = sorted(read_screen_rows(screen_path), key=cash_return_rank)
+    summaries = [read_summary(summaries_dir, row.get("ticker"), since) for row in rows]
 
     attachments = []
     total = 0
@@ -160,21 +200,31 @@ def build_success_message(
             attachments.extend(parts)
             total += size
 
-    lines = [ticker_line(row) for row in rows] or ["No company passed the screen."]
-    lines.append("")
+    facts = []
     if run_seconds is not None:
-        lines.append(f"Run time: {format_run_time(run_seconds)}")
+        facts.append(("Run time", format_run_time(run_seconds)))
     missing_ciks = read_missing_ciks(summary_path)
     if missing_ciks is not None:
-        lines.append(f"CIKs with no SEC data: {missing_ciks}")
+        facts.append(("CIKs with no SEC data", str(missing_ciks)))
+    lines = []
+    for row, summary in zip(rows, summaries):
+        lines.append(ticker_line(row))
+        if summary:
+            lines.extend([summary, ""])
+    lines = lines or ["No company passed the screen."]
+    lines.append("")
+    lines.extend(f"{label}: {text}" for label, text in facts)
+    note = ""
     if left_out:
-        lines.append(
+        note = (
             f"{left_out} reports were left out because the email was too large. "
             f"They are on disk in {reports}/"
         )
+        lines.append(note)
 
     subject = f"stockbot: {len(rows)} matches, {today.isoformat()}"
-    message = new_message(sender, recipient, subject, "\n".join(lines) + "\n")
+    html = render_success_html(today, [match_of(row, text) for row, text in zip(rows, summaries)], note)
+    message = new_message(sender, recipient, subject, "\n".join(lines) + "\n", html)
     for content, arguments in attachments:
         message.add_attachment(content, **arguments)
     return message
@@ -192,13 +242,14 @@ def read_log_tail(path):
 def build_failure_message(sender, recipient, today, log_path=DEFAULT_LOG):
     """Build the failure email with the end of the run log."""
     path = Path(log_path)
-    if path.exists():
-        tail = read_log_tail(path)
-        body = f"Last {LOG_TAIL_LINES} lines of {path.name}:\n\n" + "\n".join(tail) + "\n"
-    else:
+    tail = read_log_tail(path) if path.exists() else None
+    if tail is None:
         body = f"The log file {path.name} does not exist.\n"
+    else:
+        body = f"Last {LOG_TAIL_LINES} lines of {path.name}:\n\n" + "\n".join(tail) + "\n"
     subject = f"stockbot: run FAILED, {today.isoformat()}"
-    return new_message(sender, recipient, subject, body)
+    html = render_failure_html(today, path.name, tail)
+    return new_message(sender, recipient, subject, body, html)
 
 
 def send_once(message, host, port, user, password, smtp_class):
