@@ -1,4 +1,4 @@
-"""Tests for step 6: the investment report for each screened ticker."""
+"""Tests for the report step: the investment report for each screened ticker."""
 import pytest
 
 import investment_report
@@ -13,12 +13,15 @@ class FakeOllama:
     instances = []
     fail_generate = False
     empty_for = None
+    fail_summary = False
+    summary_reply = "Case: The cash flow is high.\nValue trap: No."
 
     def __init__(self, host=None, **kwargs):
         """Records the host and starts empty request logs."""
         self.host = host
         self.prompts = []
         self.options = []
+        self.summary_prompts = []
         FakeOllama.instances.append(self)
 
     def generate(self, model, prompt, stream=False, **kwargs):
@@ -27,6 +30,11 @@ class FakeOllama:
             raise ConnectionError("ollama is down")
         if prompt == "Test":
             return {"response": "ok"}
+        if "email summary of" in prompt:
+            if FakeOllama.fail_summary:
+                raise ConnectionError("no summary")
+            self.summary_prompts.append(prompt)
+            return {"response": FakeOllama.summary_reply}
         self.prompts.append(prompt)
         self.options.append(kwargs.get("options"))
         if FakeOllama.empty_for and f"report for {FakeOllama.empty_for} " in prompt:
@@ -81,6 +89,8 @@ def workdir(tmp_path, monkeypatch):
     FakeOllama.instances = []
     FakeOllama.fail_generate = False
     FakeOllama.empty_for = None
+    FakeOllama.fail_summary = False
+    FakeOllama.summary_reply = "Case: The cash flow is high.\nValue trap: No."
     FakeCollection.no_chunks_for = ()
     FakeCollection.same_page = False
     FakeCollection.page_text = "10-K page text"
@@ -241,8 +251,8 @@ def test_prompt_fits_the_context_and_dropped_chunks_are_logged(workdir, monkeypa
     prompt = sent()[0]
     assert len(prompt) <= (4096 - 2000) * 4
     kept = prompt.count("## From Page")
-    assert 1 <= kept < 10
-    assert f"Dropped {10 - kept} of 10 chunks" in capsys.readouterr().out
+    assert 1 <= kept < 16
+    assert f"Dropped {16 - kept} of 16 chunks" in capsys.readouterr().out
     assert "p" * 3000 + " 0" in prompt
 
 
@@ -251,9 +261,9 @@ def test_prompt_text_is_not_cut_when_it_fits(workdir, capsys):
 
     investment_report.main()
 
-    assert sent()[0].count("## From Page") == 10
-    assert "Dropped 0 of 10 chunks" in capsys.readouterr().out
-    assert sent()[0].rstrip().endswith("verifiable facts about AAA.")
+    assert sent()[0].count("## From Page") == 16
+    assert "Dropped 0 of 16 chunks" in capsys.readouterr().out
+    assert sent()[0].rstrip().endswith("Format the report in markdown.")
 
 
 def test_one_page_for_several_queries_occurs_one_time(workdir):
@@ -329,3 +339,79 @@ def test_ticker_that_is_not_safe_for_a_path_is_skipped_and_logged(workdir):
     assert len(FakeOllama.instances[-1].prompts) == 3
     error_log = (workdir / "error.txt").read_text()
     assert "../../evil" in error_log and "A B" in error_log
+
+
+def test_prompt_asks_why_the_company_is_cheap_and_limits_the_model_to_the_context():
+    import investment_report
+
+    prompt = investment_report._load_prompt_template()
+    assert "## Why it is cheap" in prompt
+    assert "value trap" in prompt
+    assert "Not in the data" in prompt
+    assert "cost of goods sold" in prompt
+    for old in ("industry peers", "Market share", "verifiable facts"):
+        assert old not in prompt
+    assert prompt.count("{CONTEXT}") == 1
+    assert "report for {TICKER_NAME} " in prompt
+
+
+SUMMARIES_DIR = "sec_data/screened_company_email_summaries"
+
+
+def summary_prompts():
+    """Gives each summary request of the run."""
+    return [prompt for client in FakeOllama.instances for prompt in client.summary_prompts]
+
+
+def test_writes_an_email_summary_for_each_report_from_the_report_text(workdir):
+    write_screen(workdir, ["AAA", "BBB"])
+
+    investment_report.main()
+
+    assert (workdir / SUMMARIES_DIR / "AAA.md").read_text() == FakeOllama.summary_reply
+    assert (workdir / SUMMARIES_DIR / "BBB.md").exists()
+    prompt = summary_prompts()[0]
+    assert "# Report 1" in prompt
+    assert "email summary of AAA" in prompt
+    for label in ("Case:", "Value trap:", "Why it is cheap:", "Strengths:", "Weaknesses:", "Events:"):
+        assert label in prompt
+    assert "500 words" in prompt
+    assert "Simplified Technical English" in prompt
+
+
+def test_summary_failure_keeps_the_report_and_removes_the_old_summary(workdir, capsys):
+    write_screen(workdir, ["AAA"])
+    (workdir / SUMMARIES_DIR).mkdir(parents=True)
+    (workdir / SUMMARIES_DIR / "AAA.md").write_text("old summary")
+    FakeOllama.fail_summary = True
+
+    investment_report.main()
+
+    assert report_names(workdir) == ["AAA_investment_report.md"]
+    assert not (workdir / SUMMARIES_DIR / "AAA.md").exists()
+    assert "No email summary for AAA" in capsys.readouterr().out
+
+
+def test_summary_longer_than_500_words_is_cut(workdir):
+    write_screen(workdir, ["AAA"])
+    FakeOllama.summary_reply = "Case: " + "word " * 700
+
+    investment_report.main()
+
+    assert len((workdir / SUMMARIES_DIR / "AAA.md").read_text().split()) <= 500
+
+
+def test_empty_summary_writes_no_file(workdir):
+    write_screen(workdir, ["AAA"])
+    FakeOllama.summary_reply = "  \n"
+
+    investment_report.main()
+
+    assert not (workdir / SUMMARIES_DIR / "AAA.md").exists()
+
+
+def test_report_prompt_asks_for_simplified_technical_english_and_for_events():
+    prompt = investment_report._load_prompt_template()
+    assert "Simplified Technical English" in prompt
+    assert "20 words or fewer" in prompt
+    assert "## Important events" in prompt

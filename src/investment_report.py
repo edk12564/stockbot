@@ -1,7 +1,8 @@
-"""Step 6 of the pipeline: write an investment report for each screened company.
+"""Pipeline step. Writes an investment report for each screened company.
 
 Reads the screen results, the company fundamentals, and the 10-K pages in ChromaDB.
 Writes one Markdown report for each ticker with the Ollama model.
+Then the model writes a short summary of each report for the result email.
 """
 import os
 import re
@@ -23,41 +24,107 @@ def log(f):
     return f
 
 
+STYLE_RULES = """Style: write in Simplified Technical English (ASD-STE100).
+- Use the active voice. Say who does what.
+- Use 20 words or fewer in each sentence. Give one idea in each sentence.
+- Use the present tense for facts. Use simple, common words.
+- Use the same word for the same thing each time.
+- Do not use idioms, metaphors, or vague words such as "robust", "strong", or "significant".
+- Do not use "may", "might", or "could" for a fact. State what the data shows.
+- Be extremely concise. Do not repeat a point. Do not add an introduction or a closing paragraph.
+"""
+
+SUMMARY_WORD_LIMIT = 500
+
+
+def _load_summary_template() -> str:
+    """Return the prompt template for the email summary of one report."""
+    return """{REPORT}
+
+Write the email summary of {TICKER_NAME} from the report above. The reader is a value investor who decides in one minute if the company deserves more study.
+
+Write these six lines, each with its label, in this order:
+Case: the reason that the company could be a good investment.
+Value trap: yes, no, or not clear, and the reason.
+Why it is cheap: the most probable reasons for the low price.
+Strengths: the competitive strengths that facts support.
+Weaknesses: the competitive weaknesses and the largest risks.
+Events: the important events that the report gives, each with its year. If the report gives none, write "None in the 10-K."
+
+Rules:
+- Use only the report above. Do not add a fact.
+- Keep each number as the report gives it.
+- The limit is """ + str(SUMMARY_WORD_LIMIT) + """ words for the six lines together. Shorter is better.
+- Write plain text. Do not use markdown, headings, or bullets.
+
+""" + STYLE_RULES
+
+
+def limit_words(text: str, limit: int) -> str:
+    """Cut the text to the word limit."""
+    words = text.split(" ")
+    kept, count = [], 0
+    for word in words:
+        count += len(word.split())
+        if count > limit:
+            break
+        kept.append(word)
+    return " ".join(kept).rstrip()
+
+
 @log
 def _load_prompt_template() -> str:
     """Return the prompt template for the report."""
     return """{CONTEXT}
 
-Create a comprehensive investment analysis report for {TICKER_NAME} based on the provided context. Reference numbers from the financial data provided as well as context from 10K, and link back to the reference when making claims.
-I follow Warren Buffett's value investing philosophy of buying great companies at reasonable prices.
+Write an investment report for {TICKER_NAME} for a value investor. The investor looks for good businesses that the market prices too low, and wants to avoid a company that is cheap because it is in trouble.
 
-Please evaluate {TICKER_NAME} against these key criteria:
-1. **Financial Health**:
-- Analyze the 10-year historical trends in assets, liabilities, and cash flows
-- Evaluate debt levels and service capacity
-- Assess working capital management (current assets vs liabilities)
-- Review operating cash flow trends
-- Review cash flows and return on assets 
+{TICKER_NAME} passed a screen for a high cash return on assets, a low price to cash flow, low investment spending, a low interest cost, and a low price to cost of sales. So the stock looks cheap on cash flow. The main question of the report is why.
 
-2. **Growth and Efficiency**:
-- Analyze revenue growth trends
-- Evaluate cost management and profit margins
-- Assess capital allocation efficiency
-- Review share-based compensation trends
+Facts about the financial data:
+- Each "_last_10years" list holds the last values from the 10-K filings, oldest first. The last value is the latest. A value can occur two times.
+- "operating_cash_flow" is cash from operations. "market_cap" is the market value today, in US dollars.
+- "sales" is the cost of goods sold, not revenue. The data has no revenue and no profit.
+- "free_cash_flow" and "total_debt" are empty. Do not use them.
 
-3. **Competitive Position**:
-- Market share and industry position
-- Competitive advantages and moat
-- Threats and risks
-- Management quality and track record
+Rules:
+- Use only the context above. Do not use what you remember about the company, its competitors, or its stock price.
+- Each number in the report must be in the context. After each claim, give the source: (financial data) or (10-K page N).
+- If the context does not answer a point, write "Not in the data". Do not guess and do not fill the gap.
+- Do not compare with other companies. Do not give a price target.
+- Show the arithmetic for each value that you calculate.
 
-4. **Valuation**:
-- Current valuation metrics
-- Historical valuation trends
-- Comparison with industry peers
-- Margin of safety assessment
+Use these sections, in this order:
 
-Format the report in markdown and use only information from the provided context and verifiable facts about {TICKER_NAME}.
+## Verdict
+One of: "Probably undervalued", "Probably a value trap", "Cannot tell from the data". Then two sentences with the main reason.
+
+## Why it is cheap
+List the most probable reasons that the market prices this company low. Look for: sales or cash flow that falls, one unusual year, dependence on few customers or one product, lawsuits, debt that comes due, pension duties, regulation, a weak industry, and doubts about management. For each reason, give the evidence, say if the problem is temporary or permanent, and say what must happen for the price to recover. If the context shows no reason, say so.
+
+## The business
+What the company sells, who buys it, and how it makes money. Five sentences or fewer.
+
+## Cash flow quality
+The trend of the operating cash flow and of the cash return on assets across the list. Say if the latest year is normal or unusual next to the earlier years, because the screen used only the latest year. Name each one-time item that the 10-K reports.
+
+## Balance sheet and survival
+Liabilities against assets, current assets, the interest cost against the cash flow, and each duty that the 10-K names, such as debt, leases, pensions, and legal claims. Say if the company can get through two bad years.
+
+## Competitive strength and risks
+The advantages that the 10-K supports with facts, and the three largest risks. Separate a fact from a claim of the management.
+
+## Important events
+The events of the latest year that the 10-K reports and that change the value of the company, each with its date. Examples: an acquisition, a sale of a unit, a restructuring, a large lawsuit, a change of management, a new debt. The context ends at the date of the 10-K. Say so.
+
+## Valuation and margin of safety
+The price to cash flow with the latest year, and again with the average operating cash flow of the list. Say how far the cash flow can fall before the stock stops being cheap.
+
+## What to check before buying
+The facts that an investor needs and that the context does not hold, for example revenue, profit, news after the 10-K, and the number of shares.
+
+""" + STYLE_RULES + """
+Format the report in markdown.
 """
 
 
@@ -121,7 +188,10 @@ class InvestmentReportGenerator:
         queries = ["Sales", "Business background", "Lawsuits", "Competition", "Pension",
                    "Risks",
                    "Debt structure", "Competitive Position", "Growth and Efficiency",
-                   "Future goals"]
+                   "Future goals", "Decline in revenue or demand",
+                   "Dependence on major customers", "Impairment and restructuring charges",
+                   "Liquidity and capital resources", "Acquisitions and divestitures",
+                   "Subsequent events"]
         results = self.collection.query(
             query_texts=queries,
             n_results=max_articles,
@@ -211,10 +281,24 @@ class InvestmentReportGenerator:
             raise RuntimeError("the model response is empty")
         return report
 
+    def generate_summary(self, ticker: str, report: str) -> str:
+        """Write the short email summary of one report with the model."""
+        prompt = _load_summary_template().replace("{REPORT}", report[:self.max_prompt_chars])
+        prompt = prompt.replace("{TICKER_NAME}", ticker)
+        print(f"Sending the summary query for {ticker} to {self.model}...")
+        response = self.ollama_client.generate(
+            model=self.model,
+            prompt=prompt,
+            stream=False,
+            options={"num_ctx": self.num_ctx}
+        )
+        return limit_words((response['response'] or "").strip(), SUMMARY_WORD_LIMIT)
+
 
 DEFAULT_MODEL = "gemma4:12b"
 SCREEN_RESULTS_PATH = "sec_data/screen_results.csv"
 REPORTS_DIR = "sec_data/screened_company_investment_reports"
+SUMMARIES_DIR = "sec_data/screened_company_email_summaries"
 DEFAULT_NUM_CTX = 16384
 CHARS_PER_TOKEN = 4
 ANSWER_TOKENS = 2000
@@ -247,8 +331,26 @@ def log_ticker_error(ticker, error):
         file.write(f"investment_report: {error}, {ticker}\n")
 
 
+def write_summary(generator, ticker, report):
+    """Write the email summary of one report. Remove the old summary when the model gives none."""
+    path = f"{SUMMARIES_DIR}/{ticker}.md"
+    try:
+        summary = generator.generate_summary(ticker, report)
+    except Exception as e:
+        summary = ""
+        log_ticker_error(ticker, e)
+    if not summary:
+        print(f"No email summary for {ticker}")
+        if os.path.exists(path):
+            os.remove(path)
+        return
+    os.makedirs(SUMMARIES_DIR, exist_ok=True)
+    with open(path, "w") as f:
+        f.write(summary)
+
+
 def main():
-    """Write a report file for each screened ticker."""
+    """Write a report file and an email summary for each screened ticker."""
     if not os.path.exists(SCREEN_RESULTS_PATH):
         raise SystemExit(f"{SCREEN_RESULTS_PATH} does not exist. Run src/screener.py first.")
     max_tickers = read_max_tickers()
@@ -282,6 +384,8 @@ def main():
         with open(filename, "w") as f:
             f.write(report)
         written += 1
+
+        write_summary(generator, ticker, report)
 
         print(f"\nReport generated and saved to {filename}")
         print(f"\nPreview:\n{report[:500]}...\n")
