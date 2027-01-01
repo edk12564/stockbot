@@ -1,205 +1,180 @@
-from sec_edgar_api import EdgarClient
-import pandas as pd
-import pprint
-import time
+"""Pipeline step 3. Builds the 10-year fundamentals and ratios of each ticker.
+
+Reads the cache of SEC company facts, sec_data/ciks.csv and sec_data/market_cap_data.csv.
+Writes sec_data/fundamentals.csv.
+"""
+
+import ast
+import csv
 import json
-import traceback
-import sys
-import numpy as np
-
-""" TODO: 
-1) Plan the filter chain for screening critical and noncritical, keeping noncritical NaNs but not critical NaNs
-2) Write function to calculate ratios based on raw data in dataframe
-3) Write market cap data to csv with CIKs or Tickers. Push into dataframe. (TODO)
-4) Write screener using fundamentals data
-4) Write pandas dataframe to a csv
-5) Automate the whole scripting process with Cronjob to run every month (the requests take 6.2 hours for fundamentals and 2.7 hours for market caps)
-6) Make the fundamentals and screen_results csvs have past 10 years in their columns. This will better inform deepseek about your information. 
-"""
-
-""" Issues:
-1) there are a few companies like Amazon (CIK 1018724) where there is no value in the sec database for "Liabilities". Instead there is a "LiabilitiesNoncurrent" and "LiabilitiesCurrent". CIK 1652044 has no "CostOfGoodsAndServicesSold". Current assets, yearly share compensation are also common issues. there are also CIKs that represent etp's that don't have financial information. we can account for key errors by keeping the default NaN values, and use a critical and noncritical filter chain. remove NaN in the critical filter but keep it in for the noncritical filter. 
-2) there are companies like REED's (CIK 1140215) where "PaymentsForRepurchaseOfCommonStock" has multiple entries for the same fiscal year for 10-Ks. The filing date looks right but the fy field is wrong. Sometimes there are doubles for the same filing date. Not sure if we can trust this data. Leave this out for now.
-3) sharebased compensation is also not matching with real 10-Ks. 
-4) Some tickers give 403 errors from finnhub (fixed)
-5) pandas giving "must have equal length keys and values when setting with an iterable". thought .at fixed this but it doesn't. swapped to .iat[] for storing arrays in cells. 
-6) merging the market_cap_df and result_df was causing issues because the columns existed in both. fixed that by removing market_cap and ticker from result_df initially. 
-7) some companies like googl just dont work for some reason. i get the iat error but not sure why. i figured it out. it gives the iat error when you are trying to put in an empty array. the fact is, alot of companies have different field names in their companyconcepts json. googl doesn't have 
-8) free cash flow and operating cash flow over total assets are missing from fundamentals.csv. fixed operating cash flow issue by adding it to the mappings. free cash flow can be added too by finding the correct field but not critical.
-9) there is a random number at the end of every row that doesn't seem to belong to a column. this is the market cap from merging. I might have fixed this by adding market_cap back into the batch_df columns but i'm not sure until I run get_fundamentals again. so lets hard write it in for now. it didnt fix it, but i did the extra step of using update() instead of merge(). 
-10) screener was shifting values over but that was because market_cap didnt exist. fixed that but check one more time if number 9 works without hard writing the column name.
-"""
-
-"""
-Critical Filters: operating_cash_flow_over_total_assets, market_cap_over_operating_cash_flow
-Noncritical Filters: net_cash_for_investments_over_operating_cash_flow, debt_service_over_operating_cash_flow, market_cap_to_sales
-"""
+import math
+import os
 
 
-# need to account for market cap data which is a single float instead of a list
+CIKS_PATH = 'sec_data/ciks.csv'
+CACHE_PATH = 'sec_data/companyfacts_cache.csv'
+MARKET_CAP_PATH = 'sec_data/market_cap_data.csv'
+OUTPUT_PATH = 'sec_data/fundamentals.csv'
+COLUMN_MAPPINGS_PATH = 'edgar_column_mappings.json'
+DERIVATIVE_MAPPINGS_PATH = 'fundamentals_derivative_mapping.json'
+ERROR_PATH = 'error.txt'
 
-# function to get 10ks
-def get_data_over_past_10years(dataframe, cik, column_mappings, taxonomy, units):
-    for json_name, column_name in column_mappings[taxonomy][units].items():
-        print(f"\t Last 10 years of {column_name.upper()}:")
-        try:
-            reports_unparsed = edgar.get_company_concept(cik=cik, taxonomy=taxonomy, tag=json_name)
-            reports = reports_unparsed["units"][units]
-            last_ten_year_values = []
-            for report in reports:
-                try:
-                    if report["form"] == "10-K":
-                        last_ten_year_values.append(report["val"])
-                except Exception as e:
-                    last_ten_year_values.append(np.nan)
-                    print(e)
-            if len(last_ten_year_values) > 10:
-                last_ten_year_values = last_ten_year_values[-10:]
-            row_pos = dataframe.index.get_loc(cik)
-            col_pos = dataframe.columns.get_loc(column_name)
-            dataframe.iat[row_pos, col_pos] = last_ten_year_values
-            print(last_ten_year_values)
-        except Exception as e:
-            # print(e)
-            # traceback.print_exc(file=sys.stdout) # this is ok to be commented for now
-            pass
-        time.sleep(.1)
-
-
-# for every cik, update every column in a list of derivative values with some calculation. you need a mapping for column to its calculation for every item in the derivative values list.
-def calculate_derivative_cells(dataframe, cik, calculation_mappings):
-    for column, calculation_items in calculation_mappings.items():
-        try:
-            print("Calculating derivative cells for " + column.upper())
-            row_pos = dataframe.index.get_loc(cik)
-            col_pos_num = dataframe.columns.get_loc(calculation_items[0])
-            col_pos_den = dataframe.columns.get_loc(calculation_items[1])
-            numerator_array = dataframe.iat[row_pos, col_pos_num]
-            denominator_array = dataframe.iat[row_pos, col_pos_den]
-
-            # check if the value is a single value instead of an array. in that case, make an array of 10 of those values
-            if isinstance(numerator_array, (float, int)) or isinstance(denominator_array, (float, int)):
-                print(f"Single value detected for {column}")
-                if isinstance(numerator_array, (float, int)):
-                    if pd.isna(numerator_array):
-                        numerator_array = [np.nan] * 10
-                        print(numerator_array)
-                        continue
-                    else:
-                        numerator_array = [numerator_array] * 10
-                        print(numerator_array)
-                if isinstance(denominator_array, (float, int)) or not denominator_array:
-                    if pd.isna(denominator_array):
-                        denominator_array = [np.nan] * 10
-                        print(denominator_array)
-                        continue
-                    else:
-                        denominator_array = [denominator_array] * 10
-                        print(denominator_array)
-
-            entries = min(len(numerator_array), len(denominator_array))
-            result = []
-            for i in range(entries):
-                if pd.isna(denominator_array[i]) or pd.isna(numerator_array[i]) or denominator_array[i] == 0:
-                    result.append(np.nan)
-                else:
-                    result.append(numerator_array[i] / denominator_array[i])
-            print(result)
-            row_pos_final = dataframe.index.get_loc(cik)
-            col_pos_final = dataframe.columns.get_loc(column)
-            dataframe.iat[row_pos_final, col_pos_final] = result
-        except Exception as e:
-            print(e)
-            dataframe.at[cik, column] = np.nan
-            with open('error.txt', 'a') as file:
-                file.write(f"error in get_fundamentals in calculate_derivative_cells:\n, {e}, \n")
-
-
-# def get_sector(dataframe, cik):
-#     pass
-
-# get cik_df
-pd.set_option("display.max_columns", None)
-edgar = EdgarClient(user_agent='edward.kang12@gmail.com')
-cik_df = pd.read_csv('sec_data/ciks.csv')
-
-# make the result dataframe to build out
-result_columns = ["cik", "ticker", "operating_cash_flow_last_10years", "free_cash_flow_last_10years",
+RESULT_COLUMNS = ["cik", "ticker", "operating_cash_flow_last_10years", "free_cash_flow_last_10years",
                   "net_cash_for_investments_over_operating_cash_flow_last_10years", "debt_service_over_operating_cash_flow_last_10years",
                   "current_assets_last_10years", "total_debt_last_10years", "operating_cash_flow_over_total_assets_last_10years",
                   "market_cap_to_sales_last_10years", "assets_last_10years",
                   "net_cash_for_investments_last_10years", "debt_service_last_10years", "net_cash_for_financing_last_10years",
                   "liabilities_last_10years", "sales_last_10years", "shares_outstanding", "market_cap_over_operating_cash_flow_last_10years", "market_cap"]
-result_df = pd.DataFrame(columns=result_columns)
-result_df['cik'] = cik_df.iloc[:, 0].values
-result_df.set_index('cik', inplace=True)
 
-# import column names from json
-with open('edgar_column_mappings.json', 'r') as file:
-    column_mappings = json.load(file)
+RATIO_SUFFIX = "_last_10years"
 
-with open('fundamentals_derivative_mapping.json', 'r') as file:
-    calculation_mappings = json.load(file)
 
-market_cap_df = pd.read_csv('sec_data/market_cap_data.csv')
-market_cap_df.set_index('cik', inplace=True)
-# handle duplicate ciks in market_cap_df
-market_cap_df = market_cap_df[~market_cap_df.index.duplicated(keep='first')]
+def is_missing(value):
+    """Return True when a value is empty."""
+    return value is None or (isinstance(value, float) and math.isnan(value))
 
-# Create the fundamentals.csv file with headers
-with open('sec_data/fundamentals.csv', 'w') as f:
-    header_columns = ['cik'] + list(result_df.columns)
-    f.write(','.join(header_columns) + '\n')
 
-# Process CIKs in batches of 10
-batch_size = 10
-cik_list = list(zip(cik_df["cik"], cik_df["ticker"]))
-total_ciks = len(cik_list)
-batch_count = (total_ciks + batch_size - 1) // batch_size
+def raw_column_names(column_mappings):
+    """Return the names of the raw data columns from the column mapping."""
+    names = []
+    for units in column_mappings.values():
+        for columns in units.values():
+            names.extend(columns.values())
+    return names
 
-for batch_num in range(batch_count):
-    print(f"Processing batch {batch_num + 1} of {batch_count}")
 
-    # Get the current batch of CIKs
-    start = batch_num * batch_size
-    end = min(start + batch_size, total_ciks)
-    current_batch = cik_list[start:end]
+def load_cache(cache_path, raw_columns):
+    """Load the cache of SEC company facts. Stop with an error when it is not usable."""
+    if not os.path.exists(cache_path):
+        raise SystemExit(f"{cache_path} does not exist. Run the ingest tool first. It writes this file from the SEC bulk file.")
+    with open(cache_path, newline='') as file:
+        reader = csv.DictReader(file)
+        missing = [name for name in ["cik"] + raw_columns if name not in (reader.fieldnames or [])]
+        if missing:
+            raise SystemExit(f"{cache_path} has no column {', '.join(missing)}. Run the ingest tool again.")
+        return {int(row["cik"]): row for row in reader}
 
-    # Create a temporary DataFrame for this batch
-    batch_columns = list(result_df.columns)
-    batch_df = pd.DataFrame(columns=batch_columns)
-    batch_df['cik'] = [cik for cik, ticker in current_batch]
-    batch_df['ticker'] = [ticker for cik, ticker in current_batch]
-    batch_df.set_index('cik', inplace=True)
 
-    # # Merge market cap data for this batch
-    # batch_df = batch_df.merge(
-    #     market_cap_df[['market_cap']],
-    #     left_index=True,
-    #     right_index=True,
-    #     how='left'
-    # )
-    batch_df.update(market_cap_df)
+def load_market_caps(market_cap_path):
+    """Load the current market cap of each company."""
+    market_caps = {}
+    with open(market_cap_path, newline='') as file:
+        for row in csv.DictReader(file):
+            try:
+                cik = int(row["cik"])
+                market_cap = float(row["market_cap"])
+            except (TypeError, ValueError):
+                continue
+            if cik not in market_caps and not math.isnan(market_cap):
+                market_caps[cik] = market_cap
+    return market_caps
 
-    # Process each company in the batch
-    for cik, ticker in current_batch:
-        print("=" * 60)
-        print(f"Getting data for CIK:{cik} TICKER: {ticker}")
-        get_data_over_past_10years(batch_df, cik, column_mappings, "us-gaap", "USD")
-        get_data_over_past_10years(batch_df, cik, column_mappings, "us-gaap", "shares")
-        calculate_derivative_cells(batch_df, cik, calculation_mappings)
-        # get_sector(batch_df, cik)
-        print("=" * 60)
-        time.sleep(.1)
 
-    # Write the batch to the CSV file
-    batch_df.to_csv('sec_data/fundamentals.csv', mode='a', header=False)
+def get_data_over_past_10years(row, cik, cache, raw_columns):
+    """Fill one ticker row with its last 10 annual values. Return False when the company has no data."""
+    cached = cache.get(cik)
+    if cached is None:
+        return False
+    for column_name in raw_columns:
+        cell = cached[column_name]
+        if cell is None or cell.strip() == "":
+            continue
+        try:
+            values = ast.literal_eval(cell)
+        except (ValueError, SyntaxError) as e:
+            raise ValueError(f"cache cell for CIK {cik}, column {column_name} is not a list: {cell[:80]!r}") from e
+        if not isinstance(values, list):
+            raise ValueError(f"cache cell for CIK {cik}, column {column_name} is not a list: {cell[:80]!r}")
+        row[column_name] = values[-10:]
+    return True
 
-    # Free up memory
-    del batch_df
-    time.sleep(.5)
 
-    print(f"Batch {batch_num + 1} completed and written to fundamentals.csv")
-    print(f"Processed {end} of {total_ciks} companies so far")
+def calculate_derivative_cells(row, calculation_mappings, error_path=ERROR_PATH):
+    """Fill the ratio columns of one ticker row."""
+    for column, calculation_items in calculation_mappings.items():
+        target = column if column in row else column + RATIO_SUFFIX
+        try:
+            numerator_array = row[calculation_items[0]]
+            denominator_array = row[calculation_items[1]]
 
-print("All batches processed successfully!")
+            if any(name == "market_cap" and not is_missing(value) and not isinstance(value, list) and value <= 0
+                   for name, value in zip(calculation_items, (numerator_array, denominator_array))):
+                continue
+
+            if not isinstance(numerator_array, list) or not isinstance(denominator_array, list):
+                if not isinstance(numerator_array, list):
+                    if is_missing(numerator_array):
+                        continue
+                    numerator_array = [numerator_array] * 10
+                if not isinstance(denominator_array, list) or not denominator_array:
+                    if not denominator_array or is_missing(denominator_array):
+                        continue
+                    denominator_array = [denominator_array] * 10
+
+            entries = min(len(numerator_array), len(denominator_array))
+            result = []
+            for i in range(-entries, 0):
+                if is_missing(denominator_array[i]) or is_missing(numerator_array[i]) or denominator_array[i] == 0:
+                    result.append(None)
+                else:
+                    result.append(numerator_array[i] / denominator_array[i])
+            row[target] = result
+        except Exception as e:
+            print(e)
+            row[target] = None
+            with open(error_path, 'a') as file:
+                file.write(f"error in get_fundamentals in calculate_derivative_cells:\n, {e}, \n")
+
+
+def build_fundamentals(ciks_path=CIKS_PATH, cache_path=CACHE_PATH, market_cap_path=MARKET_CAP_PATH,
+                       output_path=OUTPUT_PATH, column_mappings_path=COLUMN_MAPPINGS_PATH,
+                       derivative_mappings_path=DERIVATIVE_MAPPINGS_PATH, error_path=ERROR_PATH):
+    """Write the fundamentals file, one row for each ticker. Return the count of tickers."""
+    with open(column_mappings_path, 'r') as file:
+        raw_columns = raw_column_names(json.load(file))
+    with open(derivative_mappings_path, 'r') as file:
+        calculation_mappings = json.load(file)
+
+    cache = load_cache(cache_path, raw_columns)
+    market_caps = load_market_caps(market_cap_path)
+
+    part_path = f"{output_path}.part"
+    ticker_count = 0
+    tickers_with_data = 0
+    ciks_without_data = set()
+    try:
+        with open(ciks_path, newline='') as cik_file, open(part_path, 'w', newline='') as part_file:
+            writer = csv.DictWriter(part_file, fieldnames=RESULT_COLUMNS, lineterminator='\n')
+            writer.writeheader()
+            for cik_row in csv.DictReader(cik_file):
+                cik = int(cik_row["cik"])
+                row = dict.fromkeys(RESULT_COLUMNS)
+                row["cik"] = cik
+                row["ticker"] = cik_row["ticker"]
+                row["market_cap"] = market_caps.get(cik)
+                if get_data_over_past_10years(row, cik, cache, raw_columns):
+                    tickers_with_data += 1
+                else:
+                    ciks_without_data.add(cik)
+                calculate_derivative_cells(row, calculation_mappings, error_path)
+                writer.writerow({column: "" if value is None else value for column, value in row.items()})
+                ticker_count += 1
+        if tickers_with_data == 0:
+            raise SystemExit(f"No ticker in {ciks_path} has data in {cache_path}. {output_path} is not changed.")
+        os.replace(part_path, output_path)
+    finally:
+        if os.path.exists(part_path):
+            os.remove(part_path)
+
+    print(f"Wrote {ticker_count} tickers to {output_path}")
+    print(f"CIKs with no SEC data in the cache: {len(ciks_without_data)}")
+    return ticker_count
+
+
+def main():
+    """Run this pipeline step."""
+    build_fundamentals()
+
+
+if __name__ == "__main__":
+    main()
