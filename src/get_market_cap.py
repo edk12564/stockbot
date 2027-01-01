@@ -1,31 +1,10 @@
-# from polygon import RESTClient
-#
-# client = RESTClient("RtELpk9Exf_2zYP3VMRJiCCFVF9_fJBR")
-#
-# grouped = client.get_grouped_daily_aggs(
-#     "2025-03-26",
-#     adjusted="true",
-# )
-#
-# print(grouped)
-# import requests
-#
-#
-# api_key = "cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg"
-# symbol = "AAPL"
-#
-# url = f"https://finnhub.io/api/v1/stock/metric?symbol={symbol}&metric=marketCapitalization&token={api_key}"
-#
-# # Make the request
-# response = requests.get(url)
-#
-# if response.status_code == 200:
-#     data = response.json()
-#     print(data)
-#     #market_cap = data["metric"]["marketCapitalization"]
-#     #print(f"Market Cap for {symbol}: {market_cap}")
-# else:
-#     print("Error:", response.status_code, response.text)
+"""Pipeline step 2. Gets the current market cap of each ticker from Finnhub.
+
+Reads sec_data/ciks.csv. Writes sec_data/market_cap_data.csv.
+"""
+
+import os
+import re
 
 import finnhub
 import pandas as pd
@@ -33,73 +12,96 @@ import time
 import requests
 import numpy as np
 
-# 1) clear the file at the beginning of your script
-# 2) run in batches and read/update your file as you go
-# 3) if there is an api error, wait 5 seconds and recall the api with the batch/start number
+from config import require
 
-def get_market_cap(btch, cik_tickerr_df, error_counter):
-    try:
-        if btch > len(cik_tickerr_df) // 10:
-            return
+CIKS_PATH = "sec_data/ciks.csv"
+OUTPUT_PATH = "sec_data/market_cap_data.csv"
+OUTPUT_COLUMNS = ["cik", "ticker", "market_cap"]
+ERROR_PATH = "error.txt"
 
-        start = btch * 10
-        end = min(start + 10, len(cik_tickerr_df))
-        current_cik = -1
+RATE_LIMIT_WAIT_SECONDS = 60
+MAX_RATE_LIMIT_RETRIES = 3
+MAX_MISSING_SHARE = 0.5
 
-        # get market caps
-        market_caps = []
-        cik_ticker_list = list(zip(cik_tickerr_df["cik"].iloc[start:end], cik_tickerr_df["ticker"].iloc[start:end]))
-        for cik, ticker in cik_ticker_list:
-            current_cik = cik
-            try:
-                data = finnhub_client.company_basic_financials(symbol=ticker, metric="all")
-                if "metric" in data and "marketCapitalization" in data["metric"]:
-                    market_cap = data["metric"]["marketCapitalization"] * 1000000
-                    market_caps.append(market_cap)
-                    print(f"Market Cap for {ticker}: ${market_cap}")
-                else:
-                    print("Market Cap data not found")
-                    market_caps.append(np.nan)
-                time.sleep(1)
-            except Exception as e:
-                if "403" in str(e):
-                    print("Received 403 Forbidden error - continuing anyway")
-                    market_caps.append(np.nan)
+finnhub_client = None
 
-        # append batch_df to current market_cap_df
-        batch_df = pd.DataFrame()
-        batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end].apply(lambda x: str(x).zfill(10))
-        batch_df["ticker"] = cik_tickerr_df["ticker"].iloc[start: end]
-        batch_df["market_cap"] = market_caps
-        batch_df.to_csv("sec_data/market_cap_data.csv", mode = 'a', header = False, index=False)
 
-        # garbage collection after each function call
-        del batch_df
-        market_caps.clear()
-        cik_ticker_list.clear()
+def log_error(message):
+    """Add one line to the error log. Hide the API key."""
+    message = re.sub(r"token=[^&\s'\"]+", "token=***", str(message))
+    with open(ERROR_PATH, 'a') as file:
+        file.write(f"error in get_market_cap: {message}\n")
 
-    except Exception as e:
-        if error_counter < 5:
-            print(e)
+
+def fetch_market_cap(ticker):
+    """Return the market cap of one ticker in USD, or NaN when there is no value."""
+    rate_limit_retries = 0
+    while True:
+        try:
+            data = finnhub_client.company_basic_financials(symbol=ticker, metric="all")
             time.sleep(1)
-            get_market_cap(btch, cik_tickerr_df, error_counter + 1)
-        else:
-            with open('error.txt', 'a') as file:
-                file.write(f"{e}, {current_cik}\n")
+        except Exception as e:
+            if "429" in str(e) and rate_limit_retries < MAX_RATE_LIMIT_RETRIES:
+                rate_limit_retries += 1
+                print(f"Received 429 for {ticker} - waiting {RATE_LIMIT_WAIT_SECONDS} seconds")
+                time.sleep(RATE_LIMIT_WAIT_SECONDS)
+                continue
+            if "403" in str(e):
+                print("Received 403 Forbidden error - continuing anyway")
+            log_error(f"{ticker}: {type(e).__name__}: {e}")
+            time.sleep(1)
+            return np.nan
 
-# clear the market_cap_data.csv file but keep headers
-df_header = pd.read_csv('sec_data/market_cap_data.csv', nrows=0)
-df_header.set_index('cik', inplace=True)
-df_header.to_csv('sec_data/market_cap_data.csv', index=False)
+        metric = data.get("metric") if isinstance(data, dict) else None
+        value = metric.get("marketCapitalization") if isinstance(metric, dict) else None
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and not np.isnan(value):
+            market_cap = value * 1000000
+            print(f"Market Cap for {ticker}: ${market_cap}")
+            return market_cap
+        print("Market Cap data not found")
+        log_error(f"{ticker}: no marketCapitalization value")
+        return np.nan
 
 
-finnhub_client = finnhub.Client(api_key="cvinjrhr01qijvgjgtk0cvinjrhr01qijvgjgtkg")
+def get_market_cap(btch, cik_tickerr_df, error_counter=0):
+    """Save the market caps of one batch of 10 tickers. Return the count of tickers with no value."""
+    start = btch * 10
+    end = min(start + 10, len(cik_tickerr_df))
+    if start >= end:
+        return 0
 
-cik_ticker_df = pd.read_csv('sec_data/ciks.csv')
-batch = 0
+    batch_df = pd.DataFrame()
+    batch_df["cik"] = cik_tickerr_df["cik"].iloc[start: end].apply(lambda x: str(x).zfill(10))
+    batch_df["ticker"] = cik_tickerr_df["ticker"].iloc[start: end]
+    batch_df["market_cap"] = [fetch_market_cap(ticker) for ticker in batch_df["ticker"]]
+    batch_df.to_csv(OUTPUT_PATH, mode = 'a', header = False, index=False)
+    return int(batch_df["market_cap"].isna().sum())
 
-while batch <= len(cik_ticker_df) // 10:
-    get_market_cap(batch, cik_ticker_df,0)
-    batch += 1
+
+def main():
+    """Get the market cap of every ticker. Stop with an error when too many have no value."""
+    global finnhub_client
+    finnhub_client = finnhub.Client(api_key=require("FINNHUB_API_KEY"))
+
+    if not os.path.exists(CIKS_PATH):
+        raise SystemExit(f"{CIKS_PATH} does not exist. Run src/get_ciks.py first.")
+    cik_ticker_df = pd.read_csv(CIKS_PATH, dtype={"ticker": str}, keep_default_na=False)
+
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    pd.DataFrame(columns=OUTPUT_COLUMNS).to_csv(OUTPUT_PATH, index=False)
+
+    batch = 0
+    missing = 0
+
+    while batch <= len(cik_ticker_df) // 10:
+        missing += get_market_cap(batch, cik_ticker_df, 0)
+        batch += 1
+
+    total = len(cik_ticker_df)
+    print(f"Tickers with no market cap: {missing} of {total}")
+    if total and missing / total > MAX_MISSING_SHARE:
+        raise SystemExit(f"{missing} of {total} tickers have no market cap. Check the Finnhub key and the rate limit.")
 
 
+if __name__ == "__main__":
+    main()
