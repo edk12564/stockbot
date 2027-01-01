@@ -453,23 +453,23 @@ def test_all_does_not_pull_the_model(repo):
     assert "ollama pull" not in output
 
 
-def test_schedule_creates_and_attaches_the_weekly_start(repo):
+def test_schedule_creates_and_attaches_the_monthly_start(repo):
     _, _, runner = run_cli(repo, ["schedule", "--apply"])
 
     create, attach = runner.commands
     assert create == [
         "gcloud", "compute", "resource-policies", "create", "instance-schedule",
-        "stockbot-weekly-start",
+        "stockbot-monthly-start",
         "--project", "my-proj",
         "--region", "us-central1",
-        "--vm-start-schedule", "0 6 * * 1",
+        "--vm-start-schedule", "0 6 1 * *",
         "--timezone", "UTC",
     ]
     assert attach == [
         "gcloud", "compute", "instances", "add-resource-policies", "stockbot",
         "--project", "my-proj",
         "--zone", "us-central1-a",
-        "--resource-policies", "stockbot-weekly-start",
+        "--resource-policies", "stockbot-monthly-start",
     ]
 
 

@@ -1,4 +1,4 @@
-"""Run the weekly pipeline when the cloud machine boots, then shut the machine down.
+"""Run the monthly pipeline when the cloud machine boots, then shut the machine down.
 
 A cron entry on the machine starts this file. A HOLD file stops the run and the shutdown.
 """

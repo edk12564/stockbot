@@ -1,4 +1,4 @@
-"""Set up the weekly pipeline run on one Google Cloud virtual machine.
+"""Set up the monthly pipeline run on one Google Cloud virtual machine.
 
 The default mode is a dry run that only prints the commands. Add `--apply` to make real changes.
 """
@@ -40,7 +40,7 @@ Steps (each step is a subcommand, run one step again when it fails):
   copy-files      replace the repo files in /opt/stockbot with a clean copy
   copy-env        copy .env to /opt/stockbot/.env with mode 600
   install-cron    install the @reboot entry that runs deploy/boot_run.py
-  schedule        create the weekly instance schedule and attach it
+  schedule        create the monthly instance schedule and attach it
   stop-vm         stop the machine, the schedule starts only a stopped machine
   all             run all steps in this order
 
@@ -161,11 +161,11 @@ def _region(zone):
 
 
 def schedule(args):
-    """Return the commands that create the weekly start schedule and attach it.
+    """Return the commands that create the monthly start schedule and attach it.
 
     VERIFY: flag names --vm-start-schedule and --timezone.
     """
-    policy = args.schedule_name or "%s-weekly-start" % args.instance
+    policy = args.schedule_name or "%s-monthly-start" % args.instance
     return [
         [
             "gcloud", "compute", "resource-policies", "create", "instance-schedule", policy,
@@ -212,10 +212,10 @@ def build_parser():
     common.add_argument("--image-family", default="debian-12")
     common.add_argument("--image-project", default="debian-cloud")
     common.add_argument("--disk-size-gb", type=int, default=50, help="boot disk size in GB (default: 50)")
-    common.add_argument("--start-schedule", default="0 6 * * 1",
-                        help='cron expression for the weekly start (default: "0 6 * * 1", Monday 06:00)')
+    common.add_argument("--start-schedule", default="0 6 1 * *",
+                        help='cron expression for the monthly start (default: "0 6 1 * *", day 1 of the month at 06:00)')
     common.add_argument("--timezone", default="UTC", help="IANA time zone of the schedule (default: UTC)")
-    common.add_argument("--schedule-name", default=None, help="name of the schedule (default: INSTANCE-weekly-start)")
+    common.add_argument("--schedule-name", default=None, help="name of the schedule (default: INSTANCE-monthly-start)")
     common.add_argument("--repo-root", default=str(Path(__file__).resolve().parent.parent),
                         help="local repo directory (default: the parent of deploy/)")
     common.add_argument("--files", nargs="+", default=DEFAULT_FILES,
@@ -223,7 +223,7 @@ def build_parser():
 
     parser = argparse.ArgumentParser(
         prog="gce_setup.py",
-        description="Set up the weekly stockbot run on one Compute Engine machine. "
+        description="Set up the monthly stockbot run on one Compute Engine machine. "
                     "The default mode is a dry run. Add --apply to make real changes.",
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,

@@ -1,6 +1,6 @@
-# Deploy: weekly run on one Compute Engine machine
+# Deploy: monthly run on one Compute Engine machine
 
-An instance schedule starts the machine one time each week.
+An instance schedule starts the machine one time each month.
 At boot, `boot_run.py` runs `docker compose run --rm --build --name stockbot pipeline` and then shuts the machine down.
 `--build` builds the image again, so the run uses the code from the last `copy-files`.
 Before the run, `boot_run.py` runs `docker rm -f stockbot`. This removes a container that a hard stop left.
@@ -64,7 +64,7 @@ Flags with defaults:
 | `--machine-type` | `e2-standard-4` (4 CPUs, 16 GB) |
 | `--image-family` | `debian-12` |
 | `--disk-size-gb` | `50` |
-| `--start-schedule` | `0 6 * * 1` (Monday 06:00) |
+| `--start-schedule` | `0 6 1 * *` (day 1 of the month at 06:00) |
 | `--timezone` | `UTC` |
 
 Run `python3 deploy/gce_setup.py --help` for the full text.
@@ -104,7 +104,7 @@ The HOLD file stops the run and the shutdown. Put it in place before the machine
    gcloud compute instances stop stockbot --project MY_PROJECT --zone us-central1-a
    ```
 
-Do not leave the HOLD file in place. The machine then stays on after each weekly start and costs money.
+Do not leave the HOLD file in place. The machine then stays on after each monthly start and costs money.
 
 ## Update the code or the secrets
 
@@ -126,8 +126,8 @@ The next run builds the image again from the new files.
 Use the region of the zone. For `us-central1-a`, the region is `us-central1`.
 
 ```bash
-gcloud compute instances remove-resource-policies stockbot --project MY_PROJECT --zone us-central1-a --resource-policies stockbot-weekly-start
-gcloud compute resource-policies delete stockbot-weekly-start --project MY_PROJECT --region us-central1
+gcloud compute instances remove-resource-policies stockbot --project MY_PROJECT --zone us-central1-a --resource-policies stockbot-monthly-start
+gcloud compute resource-policies delete stockbot-monthly-start --project MY_PROJECT --region us-central1
 gcloud compute instances delete stockbot --project MY_PROJECT --zone us-central1-a
 ```
 
