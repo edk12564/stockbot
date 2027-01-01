@@ -1,3 +1,6 @@
+"""Side tool, not in the pipeline. Gets Yahoo Finance news for one ticker,
+stores it in ChromaDB, and lets the user search it.
+"""
 import os
 import hashlib
 import yfinance as yf
@@ -8,11 +11,12 @@ from chromadb.errors import IDAlreadyExistsError
 from dotenv import load_dotenv
 from datetime import datetime
 
-# Load environment variables
 load_dotenv()
 
 class NewsArticle:
+    """One news article."""
     def __init__(self, title: str, url: str, publisher: str, content: str, publish_time: str, unique_id: str = None):
+        """Store the article fields and set the article ID."""
         self.title = title
         self.url = url
         self.source = publisher
@@ -21,11 +25,11 @@ class NewsArticle:
         self.id = unique_id if unique_id else self._generate_id()
     
     def _generate_id(self) -> str:
-        """Generate a unique ID for the article based on content"""
+        """Return an ID made from the article fields."""
         return hashlib.md5(f"{self.title}:{self.url}:{self.source}:{self.date}".encode()).hexdigest()
     
     def to_dict(self) -> Dict[str, str]:
-        """Convert article to dictionary for storage"""
+        """Return the article as a dictionary."""
         return {
             "id": self.id,
             "title": self.title,
@@ -36,45 +40,41 @@ class NewsArticle:
         }
     
     def __str__(self) -> str:
+        """Return a one-line summary of the article."""
         return f"{self.title} | {self.source} | {self.date}"
 
 
 class YahooFinanceNewsCollector:
+    """Collects company news from Yahoo Finance."""
     def __init__(self):
+        """Start with no articles."""
         self.articles = set()
     
     def get_company_news(self, ticker_symbol: str) -> Set[NewsArticle]:
-        """Get company news from Yahoo Finance API via yfinance"""
+        """Return the latest news articles for one ticker."""
         self.articles = set()
         
         try:
-            # Get stock data
             ticker = yf.Ticker(ticker_symbol)
             
-            # Get news articles
             news_data = ticker.news
             
             if not news_data:
                 print(f"No news data available for {ticker_symbol}")
                 return set()
                 
-            # Print number of articles found for debugging
             print(f"Found {len(news_data)} news articles from Yahoo Finance API")
             
             for i, article in enumerate(news_data):
-                # Skip if article is None
                 if article is None:
                     continue
                     
-                # Extract content and other data from the nested structure
                 content_data = article.get('content', {})
                 if content_data is None:
                     content_data = {}
                 
-                # Get title from content
                 title = content_data.get('title', f'No title {i}')
                 
-                # Get URL - either clickThroughUrl or canonicalUrl
                 url = ''
                 if 'clickThroughUrl' in content_data and isinstance(content_data['clickThroughUrl'], dict) and 'url' in content_data['clickThroughUrl']:
                     url = content_data['clickThroughUrl']['url']
@@ -83,19 +83,16 @@ class YahooFinanceNewsCollector:
                 else:
                     url = f'https://finance.yahoo.com/{i}'
                 
-                # Get publisher
                 publisher = 'Yahoo Finance'
                 if 'provider' in content_data and isinstance(content_data['provider'], dict) and 'displayName' in content_data['provider']:
                     publisher = content_data['provider']['displayName']
                 
-                # Get publish date
                 publish_time = 'Unknown'
                 if 'pubDate' in content_data:
                     publish_time = content_data['pubDate']
                 elif 'displayTime' in content_data:
                     publish_time = content_data['displayTime']
                 
-                # Get article content/summary
                 article_content = ''
                 if 'summary' in content_data and content_data['summary']:
                     article_content = content_data['summary']
@@ -104,7 +101,6 @@ class YahooFinanceNewsCollector:
                 else:
                     article_content = title
                 
-                # Make the ID specific to this run + company + index to avoid duplicates
                 timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
                 unique_id = hashlib.md5(f"{ticker_symbol}:{timestamp}:{i}:{title}".encode()).hexdigest()
                 
@@ -117,7 +113,6 @@ class YahooFinanceNewsCollector:
                     unique_id=unique_id
                 ))
                 
-                # For debugging, print details of each article
                 print(f"  - {title} | {publisher} | {publish_time}")
             
             return self.articles
@@ -130,11 +125,12 @@ class YahooFinanceNewsCollector:
 
 
 class VectorDatabase:
+    """Stores news articles in ChromaDB and searches them."""
     def __init__(self, persist_directory: str = "chroma_db"):
+        """Open the news collection, or create it."""
         self.persist_directory = persist_directory
         self.client = chromadb.PersistentClient(path=persist_directory)
         
-        # Create collection if it doesn't exist
         try:
             self.collection = self.client.get_collection("financial_news")
             print("Using existing collection 'financial_news'")
@@ -143,13 +139,12 @@ class VectorDatabase:
             self.collection = self.client.create_collection("financial_news")
     
     def add_articles(self, articles: Set[NewsArticle]):
-        """Add articles to the vector database"""
+        """Store the articles that are not in the database yet."""
         if not articles:
             print("No articles to add to database")
             return
         
-        # Check which IDs already exist in the database
-        existing_articles = set()  # Initialize as empty set
+        existing_articles = set()
         try:
             for article in articles:
                 try:
@@ -161,7 +156,6 @@ class VectorDatabase:
         except Exception as e:
             print(f"Error checking existing IDs: {e}")
             
-        # Filter out articles with existing IDs
         new_articles = articles - existing_articles
             
         if not new_articles:
@@ -186,7 +180,7 @@ class VectorDatabase:
             print(f"Error adding articles to database: {e}")
     
     def search(self, query: str, n_results: int = 5) -> List[Dict[str, Any]]:
-        """Search for articles related to a query"""
+        """Return the articles closest to the query."""
         results = self.collection.query(
             query_texts=[query],
             n_results=n_results
@@ -207,6 +201,7 @@ class VectorDatabase:
 
 
 def main():
+    """Ask for a ticker, store its news, then answer search queries."""
     print("Yahoo Finance News Collector and Vector Database")
     company_symbol = input("Enter company ticker symbol (e.g., AAPL, MSFT): ").strip().upper()
     
@@ -226,7 +221,6 @@ def main():
     
     print("\nArticles stored successfully!")
     
-    # Let user perform searches
     while True:
         search_query = input("\nSearch for news (or type 'exit' to quit): ")
         if search_query.lower() == 'exit':
