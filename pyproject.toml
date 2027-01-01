@@ -20,6 +20,7 @@ dependencies = [
     "ollama>=0.1.5",
     "sec_cik_mapper==2.1.0",
     "unidecode>=1.3.8",
+    "python-docx>=1.2.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -30,5 +31,10 @@ dev = [
     "chromadb-data-pipes>=0.0.12",
     "jinja2>=3.1.6",
     "langchain-community>=0.2.19",
+    "pytest>=9.2.0",
     "setuptools>=78.1.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
