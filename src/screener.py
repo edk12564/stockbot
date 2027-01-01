@@ -1,17 +1,30 @@
-"""Pipeline step 4. Keeps the companies that pass every ratio test.
+"""Pipeline step. Keeps the companies that pass every ratio test.
 
 Reads sec_data/fundamentals.csv. Writes sec_data/screen_results.csv and one file
 for each match in sec_data/screened_company_fundamentals/.
+With --prescreen it applies only the tests that need no market cap and writes
+sec_data/prescreen_tickers.csv. The pipeline gets market caps for that list only.
 """
 
+import argparse
 import glob
 import os
 import re
+import sys
 
 import pandas as pd
 import ast
 
 FUNDAMENTALS_PATH = "sec_data/fundamentals.csv"
+PRESCREEN_PATH = "sec_data/prescreen_tickers.csv"
+INFINITY = float("inf")
+SCREEN_TESTS = [
+    ("operating_cash_flow_over_total_assets", 0.15, INFINITY),
+    ("market_cap_over_operating_cash_flow", 0, 10),
+    ("net_cash_for_investments_over_operating_cash_flow", -.3, 0),
+    ("debt_service_over_operating_cash_flow", 0, .1),
+    ("market_cap_to_sales", 0, 10),
+]
 PER_TICKER_DIR = "sec_data/screened_company_fundamentals"
 ERROR_PATH = "error.txt"
 TICKER_PATTERN = re.compile(r"[A-Za-z0-9.\-]+")
@@ -36,20 +49,26 @@ def extract_last(value_str):
     except (ValueError, SyntaxError, TypeError, IndexError):
         return float('nan')
 
-def high_priority_screen(dataframe, column, lower, upper):
-    """Keep the companies whose newest ratio is between the two bounds."""
-    result = dataframe[dataframe[f"{column}_last_year"] >= lower]
-    result2 = result[result[f"{column}_last_year"] <= upper]
-    return result2
+def needs_market_cap(column):
+    """Return True when the ratio uses the market cap."""
+    return column.startswith("market_cap")
 
-def low_priority_screen(dataframe, column, lower, upper):
-    """Keep the companies whose newest ratio is between the two bounds."""
-    result = dataframe[dataframe[f"{column}_last_year"] >= lower]
-    result2 = result[result[f"{column}_last_year"] <= upper]
-    return result2
 
-def main():
-    """Screen all companies and save the matches."""
+def apply_tests(dataframe, tests):
+    """Keep the companies whose newest ratio is between the two bounds of each test."""
+    for column, lower, upper in tests:
+        values = dataframe[f"{column}_last_year"]
+        dataframe = dataframe[(values >= lower) & (values <= upper)]
+    return dataframe
+
+
+def main(argv=None):
+    """Screen all companies and save the matches, or save the prescreen list."""
+    parser = argparse.ArgumentParser(description="Screen the fundamentals file.")
+    parser.add_argument("--prescreen", action="store_true",
+                        help="apply only the tests that need no market cap and write the ticker list")
+    args = parser.parse_args(argv or [])
+
     if not os.path.exists(FUNDAMENTALS_PATH):
         raise SystemExit(f"{FUNDAMENTALS_PATH} does not exist. Run src/get_fundamentals.py first.")
     fundamentals = read_fundamentals(FUNDAMENTALS_PATH)
@@ -74,11 +93,14 @@ def main():
 
         fundamentals[new_column] = fundamentals[column].apply(extract_last)
 
-    result_1 = high_priority_screen(fundamentals, "operating_cash_flow_over_total_assets", 0.15, float('inf'))
-    result_2 = high_priority_screen(result_1, "market_cap_over_operating_cash_flow", 0, 10)
-    result_3 = low_priority_screen(result_2, "net_cash_for_investments_over_operating_cash_flow", -.3, 0)
-    result_4 = low_priority_screen(result_3, "debt_service_over_operating_cash_flow", 0, .1)
-    result_5 = low_priority_screen(result_4, "market_cap_to_sales", 0, 10)
+    if args.prescreen:
+        tests = [test for test in SCREEN_TESTS if not needs_market_cap(test[0])]
+        candidates = apply_tests(fundamentals, tests)
+        candidates[["cik", "ticker"]].to_csv(PRESCREEN_PATH, index=False)
+        print(f"Prescreen complete. {len(candidates)} of {len(fundamentals)} tickers need a market cap.")
+        return
+
+    result_5 = apply_tests(fundamentals, SCREEN_TESTS)
 
     result_5.to_csv('sec_data/screen_results.csv', index=False)
 
@@ -94,4 +116,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

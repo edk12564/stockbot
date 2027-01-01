@@ -1,5 +1,9 @@
 """Entry point of the container. Runs every pipeline step in order and stops at the first failure.
 Writes the run log, then sends one email: the run result or the failure.
+
+The market cap request is slow, so it comes after a prescreen on the SEC data.
+Only the companies that pass the prescreen get a market cap. Then the fundamentals
+step runs a second time to add the market cap ratios.
 """
 import math
 import os
@@ -11,10 +15,14 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 INGEST = os.getenv("INGEST") or "ingest"
 
+PRESCREEN_PATH = "sec_data/prescreen_tickers.csv"
+
 STEPS = [
     [sys.executable, str(SRC / "get_ciks.py")],
-    [sys.executable, str(SRC / "get_market_cap.py")],
     [INGEST],
+    [sys.executable, str(SRC / "get_fundamentals.py")],
+    [sys.executable, str(SRC / "screener.py"), "--prescreen"],
+    [sys.executable, str(SRC / "get_market_cap.py"), "--tickers", PRESCREEN_PATH],
     [sys.executable, str(SRC / "get_fundamentals.py")],
     [sys.executable, str(SRC / "screener.py")],
     [sys.executable, str(SRC / "download_10k.py")],

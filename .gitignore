@@ -20,3 +20,4 @@ run.log
 sec_data/run.log
 sec_data/companyfacts_cache.csv
 sec_data/companyfacts_cache.csv.part
+sec_data/prescreen_tickers.csv

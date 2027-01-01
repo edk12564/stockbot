@@ -1,4 +1,4 @@
-"""Pipeline step 3. Builds the 10-year fundamentals and ratios of each ticker.
+"""Pipeline step. Builds the 10-year fundamentals and ratios of each ticker.
 
 Reads the cache of SEC company facts, sec_data/ciks.csv and sec_data/market_cap_data.csv.
 Writes sec_data/fundamentals.csv.
@@ -56,8 +56,10 @@ def load_cache(cache_path, raw_columns):
 
 
 def load_market_caps(market_cap_path):
-    """Load the current market cap of each company."""
+    """Load the current market cap of each company. Return no values when the file does not exist."""
     market_caps = {}
+    if not os.path.exists(market_cap_path):
+        return market_caps
     with open(market_cap_path, newline='') as file:
         for row in csv.DictReader(file):
             try:

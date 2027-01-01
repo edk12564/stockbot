@@ -141,3 +141,37 @@ def test_each_limit_of_the_screen(workdir):
     result = pd.read_csv(workdir / "sec_data" / "screen_results.csv")
     assert result["ticker"].tolist() == ["EDGE", "ZERO"]
 
+
+def test_prescreen_keeps_each_ticker_that_passes_the_tests_that_need_no_market_cap(workdir):
+    write_fundamentals(workdir, [
+        (1, "NOCAP", ["[0.2]", "", "[-0.1]", "[0.05]", ""]),
+        (2, "PRICEY", ["[0.2]", "[99]", "[-0.1]", "[0.05]", "[99]"]),
+        (3, "LOWRETURN", ["[0.1]", "[5]", "[-0.1]", "[0.05]", "[5]"]),
+        (4, "SPENDER", ["[0.2]", "[5]", "[-0.5]", "[0.05]", "[5]"]),
+        (5, "DEBTOR", ["[0.2]", "[5]", "[-0.1]", "[0.5]", "[5]"]),
+    ])
+
+    screener.main(["--prescreen"])
+
+    result = pd.read_csv(workdir / "sec_data" / "prescreen_tickers.csv", dtype=str)
+    assert list(result.columns) == ["cik", "ticker"]
+    assert result["ticker"].tolist() == ["NOCAP", "PRICEY"]
+
+
+def test_prescreen_does_not_write_the_screen_result(workdir):
+    write_fundamentals(workdir, [(1, "AAA", PASS)])
+
+    screener.main(["--prescreen"])
+
+    assert not (workdir / "sec_data" / "screen_results.csv").exists()
+    assert not (workdir / "sec_data" / "screened_company_fundamentals").exists()
+
+
+def test_full_screen_gives_the_same_matches_as_before_the_prescreen(workdir):
+    write_fundamentals(workdir, [(1, "AAA", PASS), (2, "PRICEY", ["[0.2]", "[99]", "[-0.1]", "[0.05]", "[5]"])])
+
+    screener.main(["--prescreen"])
+    screener.main()
+
+    result = pd.read_csv(workdir / "sec_data" / "screen_results.csv")
+    assert result["ticker"].tolist() == ["AAA"]

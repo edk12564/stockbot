@@ -1,4 +1,4 @@
-"""Tests for step 2: the market cap of each ticker from Finnhub."""
+"""Tests for the market cap step: the market cap of each ticker from Finnhub."""
 import pandas as pd
 import pytest
 
@@ -189,3 +189,46 @@ def test_ticker_named_na_keeps_its_name(workdir, monkeypatch):
 
     assert calls == ["NA", "BBB"]
     assert read_output(workdir)["ticker"].tolist() == ["NA", "BBB"]
+
+
+def test_tickers_argument_limits_the_requests_to_the_listed_tickers(workdir):
+    write_ciks(workdir)
+    (workdir / "sec_data" / "prescreen_tickers.csv").write_text("cik,ticker\n0000000002,BBB\n")
+    calls = []
+
+    class CountingFinnhub(FakeFinnhub):
+        """A Finnhub client that records each ticker."""
+
+        def company_basic_financials(self, symbol, metric):
+            """Records the ticker and gives the fixed market cap."""
+            calls.append(symbol)
+            return super().company_basic_financials(symbol, metric)
+
+    get_market_cap.finnhub.Client = CountingFinnhub
+
+    get_market_cap.main(["--tickers", "sec_data/prescreen_tickers.csv"])
+
+    assert calls == ["BBB"]
+    result = pd.read_csv(workdir / "sec_data" / "market_cap_data.csv", dtype={"cik": str})
+    assert result["ticker"].tolist() == ["BBB"]
+    assert result["cik"].tolist() == ["0000000002"]
+
+
+def test_empty_ticker_list_writes_the_header_only_and_passes(workdir):
+    (workdir / "sec_data").mkdir()
+    (workdir / "sec_data" / "prescreen_tickers.csv").write_text("cik,ticker\n")
+
+    get_market_cap.main(["--tickers", "sec_data/prescreen_tickers.csv"])
+
+    result = pd.read_csv(workdir / "sec_data" / "market_cap_data.csv")
+    assert list(result.columns) == ["cik", "ticker", "market_cap"]
+    assert len(result) == 0
+
+
+def test_missing_ticker_list_exits_non_zero(workdir):
+    write_ciks(workdir)
+
+    with pytest.raises(SystemExit) as exit_info:
+        get_market_cap.main(["--tickers", "sec_data/prescreen_tickers.csv"])
+
+    assert exit_info.value.code not in (0, None)

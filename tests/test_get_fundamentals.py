@@ -1,4 +1,4 @@
-"""Tests for step 3: the fundamentals file from cached SEC data and market caps."""
+"""Tests for the fundamentals step: the fundamentals file from cached SEC data and market caps."""
 import ast
 import csv
 import shutil
@@ -85,7 +85,7 @@ def no_network(monkeypatch):
     """Blocks every network connection."""
     def refuse(*args, **kwargs):
         """Fails the test on a network connection."""
-        raise AssertionError("step 3 must not open a network connection")
+        raise AssertionError("the fundamentals step must not open a network connection")
 
     monkeypatch.setattr(socket, "socket", refuse)
 
@@ -343,3 +343,14 @@ def test_header_only_cik_file_exits_non_zero_and_keeps_the_previous_output(paths
     assert stop.value.code not in (0, None)
     assert paths["output_path"].read_text() == "old content\n"
     assert not list(paths["output_path"].parent.glob("*.part"))
+
+
+def test_builds_with_no_market_cap_file_and_leaves_the_market_ratios_empty(paths):
+    paths["market_cap_path"].unlink()
+
+    get_fundamentals.build_fundamentals(**paths)
+
+    rows = list(read_rows(paths["output_path"]).values())
+    assert len(rows) > 0
+    assert all(row["market_cap"] in ("", "nan") for row in rows)
+    assert any(row["operating_cash_flow_over_total_assets_last_10years"] not in ("", "[]") for row in rows)

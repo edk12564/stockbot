@@ -1,10 +1,14 @@
-"""Pipeline step 2. Gets the current market cap of each ticker from Finnhub.
+"""Pipeline step. Gets the current market cap of each ticker from Finnhub.
 
-Reads sec_data/ciks.csv. Writes sec_data/market_cap_data.csv.
+Reads the ticker list: sec_data/ciks.csv, or the file that --tickers names.
+The pipeline gives the prescreen list, so only companies that can still pass get a request.
+Writes sec_data/market_cap_data.csv.
 """
 
+import argparse
 import os
 import re
+import sys
 
 import finnhub
 import pandas as pd
@@ -78,14 +82,19 @@ def get_market_cap(btch, cik_tickerr_df, error_counter=0):
     return int(batch_df["market_cap"].isna().sum())
 
 
-def main():
-    """Get the market cap of every ticker. Stop with an error when too many have no value."""
+def main(argv=None):
+    """Get the market cap of every listed ticker. Stop with an error when too many have no value."""
+    parser = argparse.ArgumentParser(description="Get the market cap of each ticker from Finnhub.")
+    parser.add_argument("--tickers", default=CIKS_PATH,
+                        help=f"CSV file with the columns cik and ticker (default: {CIKS_PATH})")
+    args = parser.parse_args(argv or [])
+
     global finnhub_client
     finnhub_client = finnhub.Client(api_key=require("FINNHUB_API_KEY"))
 
-    if not os.path.exists(CIKS_PATH):
-        raise SystemExit(f"{CIKS_PATH} does not exist. Run src/get_ciks.py first.")
-    cik_ticker_df = pd.read_csv(CIKS_PATH, dtype={"ticker": str}, keep_default_na=False)
+    if not os.path.exists(args.tickers):
+        raise SystemExit(f"{args.tickers} does not exist. Run the step that writes it first.")
+    cik_ticker_df = pd.read_csv(args.tickers, dtype={"ticker": str}, keep_default_na=False)
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     pd.DataFrame(columns=OUTPUT_COLUMNS).to_csv(OUTPUT_PATH, index=False)
@@ -104,4 +113,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

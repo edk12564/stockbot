@@ -126,10 +126,19 @@ def test_run_stops_at_the_first_step_that_fails(env):
     assert env.calls() == [["--failed", "--log", str(env.log)]]
 
 
-def test_step_list_holds_the_six_scripts_and_the_ingest_tool_in_order():
-    names = [step[-1].rsplit("/", 1)[-1] for step in run_pipeline.STEPS]
-    assert names == ["get_ciks.py", "get_market_cap.py", run_pipeline.INGEST, "get_fundamentals.py",
-                     "screener.py", "download_10k.py", "investment_report.py"]
+def test_step_list_gets_the_market_caps_after_the_prescreen():
+    names = [" ".join(part.rsplit("/", 1)[-1] for part in step[1:]) or step[0] for step in run_pipeline.STEPS]
+    assert names == [
+        "get_ciks.py",
+        run_pipeline.INGEST,
+        "get_fundamentals.py",
+        "screener.py --prescreen",
+        "get_market_cap.py --tickers prescreen_tickers.csv",
+        "get_fundamentals.py",
+        "screener.py",
+        "download_10k.py",
+        "investment_report.py",
+    ]
 
 
 def test_since_is_the_start_time_rounded_down(env, monkeypatch):
