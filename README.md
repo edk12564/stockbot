@@ -1,119 +1,114 @@
 # StockBot
 
-A tool for collecting and analyzing financial news about companies using Yahoo Finance API, with integrated support for the DeepSeek LLM and investment report generation.
+StockBot screens US-listed companies on their SEC filings and writes an investment report for each company that passes.
 
-## Features
+It pulls ten years of 10-K fundamentals from SEC EDGAR, adds current market caps from Finnhub, and filters on a few cash flow ratios. For each company that passes, it downloads the latest 10-K, indexes it in ChromaDB, and asks a local Gemma 4 model (through Ollama) to write a report.
 
-- Collects financial news articles from Yahoo Finance API via yfinance library
-- Stores the information in a persistent vector database (ChromaDB)
-- Enables semantic search for company-specific financial information
-- Extracts structured data from news articles including:
-  - Article titles
-  - URLs
-  - Publishers
-  - Content/summaries
-  - Publication dates
-- Integrates with DeepSeek-r1 1.5B model via Ollama
-- Generates Warren Buffett-style investment reports for any ticker
+## Requirements
 
-## Installation
+- Python 3.10 or later
+- [uv](https://docs.astral.sh/uv/)
+- [Docker](https://www.docker.com/) with Compose, for the full run
+- [Go](https://go.dev/) 1.27 or later, only to change or test the ingest tool in `ingest/`
+- [Git LFS](https://git-lfs.com/), because the data files in `sec_data/` are stored with it
+- A [Finnhub](https://finnhub.io/) API key (the free tier works)
+- [Ollama](https://ollama.com/) with the `gemma4:12b` model, for a report step outside Docker only
 
-1. Clone this repository
-2. Ensure you have Python 3.10+ installed
-3. Install dependencies using uv:
+## Setup
 
 ```bash
+git lfs install
+git clone https://github.com/edk12564/stockbot.git
+cd stockbot
 uv sync
+cp .env.example .env
 ```
 
-4. Install Ollama (if not already installed):
+Open `.env` and fill in the values:
+
+| Variable | Used for |
+|---|---|
+| `FINNHUB_API_KEY` | Market cap lookups |
+| `SEC_USER_AGENT` | Your contact email. The SEC asks every client to identify itself. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | The SMTP account that sends the result email. For Gmail, use an app password. |
+| `EMAIL_TO` | The address that gets the result email |
+| `REPORT_MAX_TICKERS` | Optional. Maximum count of reports in one run. |
+| `EMAIL_REPORT_FORMAT` | Optional. Report attachments in the email: `docx` (default), `md`, or `both`. |
+| `OLLAMA_MODEL` | Optional. Ollama model for the reports. The default is `gemma4:12b`. |
+| `OLLAMA_NUM_CTX` | Optional. Context size in tokens for the report model. The default is 16384. |
+
+Git ignores `.env`, so your key and email stay on your machine.
+
+For the report step, pull the model:
 
 ```bash
-curl -fsSL https://ollama.com/install.sh | sh
+ollama pull gemma4:12b
 ```
 
-## Usage
+## Running the pipeline
 
-### Stock News Collection
+Docker runs the full pipeline. Run every command from the repository root.
 
-Run the main stockbot script:
+```bash
+docker compose run --rm --build --name stockbot pipeline
+```
+
+This one command builds the image, starts Ollama, pulls the model if it is not there, runs all steps, and sends the email.
+
+| Other purpose | Command |
+|---|---|
+| Test the email settings | `docker compose run --rm --no-deps pipeline uv run src/send_email.py` |
+| Stop Ollama after a run | `docker compose down` |
+
+The container runs `src/run_pipeline.py`. That script runs the steps in this order, stops at the first step that fails, and then sends one email: the result or the failure. Each run starts at step 1.
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `src/get_ciks.py` | `sec_data/ciks.csv` |
+| 2 | `src/get_market_cap.py` | `sec_data/market_cap_data.csv` |
+| ingest | `ingest` (Go tool, compiled in the image) | `sec_data/companyfacts.zip` and `sec_data/companyfacts_cache.csv` |
+| 3 | `src/get_fundamentals.py` | `sec_data/fundamentals.csv` |
+| 4 | `src/screener.py` | `sec_data/screen_results.csv` and `sec_data/screened_company_fundamentals/` |
+| 5 | `src/download_10k.py` | `sec_data/10K/` and the `10K-latest` collection in `chroma_db/` |
+| 6 | `src/investment_report.py` | `sec_data/screened_company_investment_reports/` |
+
+Step 2 takes about 2.7 hours across roughly 10,000 tickers, because the Finnhub free tier is rate limited. The ingest tool downloads the SEC bulk file `companyfacts.zip` with one request. Step 3 reads the cache file and sends no request to the SEC.
+
+The image holds no `.env` and no data. Compose reads `.env` at run time and mounts `sec_data/` and `chroma_db/`. The run log is `sec_data/run.log`.
+
+To run one step alone, give the command: `docker compose run --rm --no-deps pipeline uv run src/screener.py`.
+
+Tests: `uv run pytest` and `go test -C ingest ./...`.
+
+## Screening criteria
+
+The screener uses the most recent value of each ratio. A company with a missing value fails.
+
+| Ratio | Passes when |
+|---|---|
+| Operating cash flow / total assets | at least 0.1 |
+| Market cap / operating cash flow | between 0 and 30 |
+| Net cash for investments / operating cash flow | at least -0.2 |
+| Interest expense / operating cash flow | between 0 and 0.5 |
+| Market cap / sales | between 0 and 20 |
+
+The thresholds are in `src/screener.py`. The XBRL tags behind each column are in `edgar_column_mappings.json`, and the ratio definitions are in `fundamentals_derivative_mapping.json`.
+
+## Cloud
+
+`deploy/gce_setup.py` sets up a weekly run on one Google Compute Engine machine. The default mode is a dry run that only prints the `gcloud` commands. See `deploy/README.md`.
+
+## News search
+
+`src/stockbot.py` is a separate, interactive tool. It fetches recent Yahoo Finance news for a ticker, stores the articles in ChromaDB, and lets you search them in plain language.
 
 ```bash
 uv run python src/stockbot.py
 ```
 
-When prompted:
-1. Enter a company ticker symbol (e.g., AAPL, MSFT, TSLA)
-2. The system will fetch recent news about the company from Yahoo Finance
-3. The articles will be stored in a vector database
-4. You can then search for specific financial information using natural language queries
+## Known limitations
 
-### DeepSeek Model Integration
-
-Run the DeepSeek model installer:
-
-```bash
-uv run python src/deepseek_test.py
-```
-
-This script will:
-1. Verify Ollama is running
-2. Pull the DeepSeek-r1 1.5B model
-3. Test the model with a sample prompt
-4. Display information about the model
-
-### Investment Report Generation
-
-Run the investment report generator:
-
-```bash
-uv run python src/investment_report.py AAPL
-```
-
-This script will:
-1. Retrieve relevant news articles for the specified ticker from ChromaDB
-2. Format the articles into a context document
-3. Send a prompt to DeepSeek with the context and ticker information
-4. Generate a detailed investment report with Warren Buffett-style analysis
-5. Save the report to `[TICKER]_investment_report.md`
-
-#### Investment Report Format
-
-Reports follow a structured format defined in `src/improved_prompt.md` with:
-- Company Overview
-- Financial Analysis
-- Competitive Position
-- Management Assessment
-- Risk Factors
-- Valuation
-- Investment Recommendation (Buy/Hold/Sell)
-
-### Customizing the Prompt
-
-You can modify the investment report generation by editing:
-- `src/improved_prompt.md` - Primary prompt template with structured format
-- `company-info.md` - Fallback prompt template
-
-The system will first try to use the improved prompt, then fall back to the original if needed.
-
-### Example Searches
-
-After loading news for a company, you can search for:
-- "lawsuit" - Find news about legal issues
-- "financial results" - Find articles about earnings
-- "new products" - Find announcements about products
-- "management changes" - Find news about executive shuffles
-
-## Technical Implementation
-
-The system consists of several main components:
-
-1. **YahooFinanceNewsCollector**: Retrieves news articles for a given ticker symbol using yfinance API
-2. **VectorDatabase**: Stores and indexes articles using ChromaDB for semantic search
-3. **NewsArticle**: Data structure for representing financial news articles
-4. **DeepSeek Integration**: Connects to Ollama for accessing DeepSeek-r1 1.5B model capabilities
-5. **InvestmentReportGenerator**: Creates detailed investment analysis reports based on collected news
-
-## Data Storage
-
-The vector database is stored in a directory called `chroma_db` in the project root. This allows for persistent storage and retrieval of financial news data across multiple runs.
+- The `sales` column is built from `CostOfGoodsAndServicesSold`, not revenue, so the market cap to sales ratio is off.
+- The ten values in each `*_last_10years` column are the last ten values reported in 10-K filings. Some fiscal years appear twice.
+- Companies with more than one ticker (GOOG and GOOGL, for example) share a CIK, and the fundamentals step logs errors for them in `error.txt`.
+- There are no automated tests.
