@@ -11,7 +11,7 @@ It pulls ten years of 10-K fundamentals from SEC EDGAR, adds current market caps
 - [Docker](https://www.docker.com/) with Compose, for the full run
 - [Go](https://go.dev/) 1.27 or later, only to change or test the ingest tool in `ingest/`
 - [Git LFS](https://git-lfs.com/), because the data files in `sec_data/` are stored with it
-- A [Finnhub](https://finnhub.io/) API key (the free tier works)
+- [Finnhub](https://finnhub.io/) API key (the free tier works)
 - [Ollama](https://ollama.com/) with the `gemma4:12b` model, for a report step outside Docker only
 
 ## Setup
