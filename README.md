@@ -107,10 +107,3 @@ The thresholds are in `src/screener.py`. The XBRL tags behind each column are in
 ```bash
 uv run python src/stockbot.py
 ```
-
-## Known limitations
-
-- The `sales` column is built from `CostOfGoodsAndServicesSold`, not revenue, so the market cap to sales ratio is off.
-- The ten values in each `*_last_10years` column are the last ten values reported in 10-K filings. Some fiscal years appear twice.
-- Companies with more than one ticker (GOOG and GOOGL, for example) share a CIK, and the fundamentals step logs errors for them in `error.txt`.
-- There are no automated tests.
